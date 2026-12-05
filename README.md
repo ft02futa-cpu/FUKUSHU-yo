@@ -1,1 +1,0 @@
-# FUKUSHU-yo
