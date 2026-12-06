@@ -1,0 +1,1740 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#3b5bdb">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="復習">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<title>復習リマインダー</title>
+<style>
+:root{--bg:#f6f5f1;--card:#fff;--tx:#1d1d1b;--sub:#6b6a65;--ac:#3b5bdb;--acx:#fff;--bd:#e2e0d8;--r0:#e03131;--r1:#e8890c;--r2:#2f9e44;--r3:#1c7ed6;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#151514;--card:#222220;--tx:#eeeeea;--sub:#9a9993;--ac:#748ffc;--acx:#10131f;--bd:#363633;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#151514;--card:#222220;--tx:#eeeeea;--sub:#9a9993;--ac:#748ffc;--acx:#10131f;--bd:#363633;color-scheme:dark}
+:root[data-theme="sepia"]{--bg:#f4ecd8;--card:#fbf5e6;--tx:#3b3226;--sub:#7a6a55;--ac:#b5651d;--acx:#fff;--bd:#e0d2b4;color-scheme:light}
+:root[data-theme="ocean"]{--bg:#0f1b2d;--card:#17283f;--tx:#e6eef9;--sub:#93a7c3;--ac:#5aa9ff;--acx:#08121f;--bd:#25405f;color-scheme:dark}
+:root[data-theme="forest"]{--bg:#eef4ec;--card:#fbfdfa;--tx:#1d2b1f;--sub:#5f7263;--ac:#2f8f4e;--acx:#fff;--bd:#d3e0d0;color-scheme:light}
+:root[data-theme="sakura"]{--bg:#fbf0f3;--card:#fff;--tx:#3a2430;--sub:#8a6a78;--ac:#d6567f;--acx:#fff;--bd:#f0d5de;color-scheme:light}
+:root[data-theme="violet"]{--bg:#1a1426;--card:#251c36;--tx:#efe9fb;--sub:#a99cc4;--ac:#a98bff;--acx:#140d22;--bd:#3a2e55;color-scheme:dark}
+:root[data-theme="rose"]{--bg:#141012;--card:#211a1d;--tx:#f6ecef;--sub:#b09aa3;--ac:#f48fb1;--acx:#240a14;--bd:#3a2c33;color-scheme:dark}
+:root[data-theme="cocoa"]{--bg:#16110e;--card:#231a15;--tx:#f6ede6;--sub:#b5a094;--ac:#f2b27a;--acx:#261305;--bd:#3d2f27;color-scheme:dark}
+:root[data-theme="sage"]{--bg:#0f1512;--card:#18211c;--tx:#e9f1ec;--sub:#98ab9f;--ac:#8fd0a8;--acx:#0c1f14;--bd:#2a3a31;color-scheme:dark}
+:root[data-theme="smoke"]{--bg:#eef2f6;--card:#ffffff;--tx:#1f2a36;--sub:#66788a;--ac:#5b86b5;--acx:#ffffff;--bd:#d6dee8;color-scheme:light}
+:root[data-theme="lavender"]{--bg:#f3f0fa;--card:#ffffff;--tx:#2a2438;--sub:#7a7090;--ac:#7c5cd6;--acx:#ffffff;--bd:#ddd5f0;color-scheme:light}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;line-height:1.6}
+main{max-width:560px;margin:0 auto;padding:10px 12px 80px}
+h1{font-size:17px;margin:0 0 8px}
+.stats{display:flex;gap:6px;margin-bottom:8px}
+.stat{flex:1;background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:5px;text-align:center}
+.stat b{display:block;font-size:18px}
+.stat span{font-size:11px;color:var(--sub)}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:14px;margin-bottom:8px}
+.front{font-size:18px;white-space:pre-wrap;min-height:40px}
+.back{margin-top:10px;padding-top:10px;border-top:1px dashed var(--bd);white-space:pre-wrap;color:var(--sub)}
+.tag{display:inline-block;font-size:11px;background:var(--bd);border-radius:99px;padding:1px 9px;margin:0 4px 8px 0;color:var(--sub)}
+.meta{font-size:12px;color:var(--sub);margin:0 0 4px}
+.note{font-size:12px;color:var(--sub);margin:4px 0 8px}
+button{font:inherit;border:0;border-radius:12px;padding:10px;cursor:pointer;background:var(--ac);color:var(--acx);width:100%}
+button.ghost{background:transparent;color:var(--sub);border:1px solid var(--bd)}
+button:disabled{opacity:.4;cursor:default}
+.rates{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-bottom:4px}
+.rates button{padding:10px 2px;font-size:26px;color:#fff;line-height:1.2}
+.pk{display:flex;flex-wrap:wrap;gap:4px;margin:0 0 6px}
+.pk button{width:auto;padding:5px 10px;background:transparent;color:var(--tx);border:1px solid var(--bd);font-size:14px}
+.pk button.on{background:var(--ac);color:var(--acx);border-color:var(--ac);font-weight:700}
+input,textarea,select{width:100%;font:inherit;color:var(--tx);background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:8px;margin-bottom:6px}
+textarea{min-height:80px;resize:vertical} input,textarea,select{font-size:16px!important}
+.row{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;padding:10px 0;border-bottom:1px solid var(--bd);font-size:14px}
+.row small{color:var(--sub);display:block}
+.row .x{width:auto;padding:4px 10px;background:transparent;color:var(--r0);border:1px solid var(--bd);font-size:12px;margin-left:4px}
+.row .x.u{color:var(--ac)}
+.empty{text-align:center;color:var(--sub);padding:40px 0}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;padding:20px;z-index:20}
+.iv{margin:4px 0 6px}
+.ivh{display:flex;justify-content:space-between;align-items:baseline;font-size:13px;color:var(--sub)}
+.ivh b{font-size:18px;color:var(--tx)}
+.ivt{display:flex;align-items:baseline;gap:8px}
+.seg{display:flex;gap:2px}
+.seg button{width:auto;padding:3px 10px;font-size:12px;background:transparent;color:var(--sub);border:1px solid var(--bd);border-radius:8px}
+.seg button.on{background:var(--ac);color:var(--acx);border-color:var(--ac)}
+input.rg{border:0;padding:0;background:transparent;margin:4px 0 0;height:26px;accent-color:var(--ac)}
+.tks{position:relative;height:42px}.tks.hasr{height:64px}.tk.rec::after{content:'★';position:absolute;left:50%;top:100%;transform:translateX(-50%);font-size:12px;line-height:1;color:var(--ac)}.tk.rec{color:var(--tx)}.recn{font-size:12px;color:var(--sub);min-height:16px}.tl{position:relative;padding-left:44px}.tl::before{content:'';position:absolute;left:17px;top:8px;bottom:8px;width:2px;background:var(--bd)}.tli{position:relative;padding:4px 0 16px}.tli>div[data-act]{cursor:pointer;position:relative;padding-right:30px}.tli>div[data-act]::after{content:'';position:absolute;right:8px;top:9px;width:9px;height:9px;border-right:2px solid var(--sub);border-bottom:2px solid var(--sub);transform:rotate(45deg)}.tli>div.op::after{top:13px;transform:rotate(-135deg)}.tli .cp{position:absolute;left:-44px;top:0;width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;color:#fff}.tld{font-size:17px;font-weight:600;margin:0;min-height:36px;display:flex;align-items:center;flex-wrap:wrap;column-gap:8px}.tls{font-size:14px;color:var(--sub);font-weight:400}.tlm{font-size:16px;margin:2px 0 0;line-height:1.6;white-space:pre-wrap;word-break:break-word}
+.tk{position:absolute;top:0;transform:translateX(-50%);width:auto;padding:11px 4px;font-size:14px;background:transparent;color:var(--sub);border-radius:10px}
+.tk.on{background:var(--ac);color:var(--acx)}
+.ed{float:right;width:auto;padding:2px 10px;font-size:12px;background:transparent;color:var(--ac);border:1px solid var(--bd);margin:0 0 4px 8px}
+.gm{display:block;margin:6px auto;width:170px;max-width:55%}
+.shake{animation:shake .25s infinite}
+@keyframes shake{0%,100%{transform:rotate(0)}25%{transform:rotate(-3deg)}75%{transform:rotate(3deg)}}
+.spin{transform-origin:100px 162px;animation:spin .6s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.pop{animation:pop .5s ease-out}
+@keyframes pop{0%{transform:scale(.3);opacity:0}70%{transform:scale(1.12)}100%{transform:scale(1);opacity:1}}
+/* 連続日数: ふだんは「今日やった数」と同じ見た目。更新した直後だけ色つきで光り、少しずつ元に戻る */
+#streak{display:inline-block;font-style:normal}
+@keyframes kacha{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
+.stat.lit{position:relative;z-index:2;animation:litbox 6s ease-out var(--ld,0s) both}
+.stat.lit b{animation:litnum 6s ease-out var(--ld,0s) both}
+.stat.lit.rb{--sg:hsla(var(--rbh,330),95%,62%,.6);--sc:hsl(var(--rbh,330),95%,62%);animation:litbox 6s ease-out var(--ld,0s) both,rbspin .8s linear infinite}   /* 虹の日: 光が虹色に変わりながら、6秒で消える */
+@property --rbh{syntax:"<number>";inherits:true;initial-value:330}
+@keyframes rbspin{to{--rbh:360}}
+@keyframes litbox{0%{border-color:var(--sg);box-shadow:0 0 14px var(--sg)}60%{border-color:var(--sg);box-shadow:0 0 10px var(--sg)}100%{border-color:var(--bd);box-shadow:0 0 0 rgba(0,0,0,0)}}
+@keyframes litnum{0%{color:var(--sc);text-shadow:0 0 9px var(--sg)}60%{color:var(--sc);text-shadow:0 0 7px var(--sg)}100%{color:var(--tx);text-shadow:0 0 0 rgba(0,0,0,0)}}
+.cdot{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;background:var(--sc);box-shadow:0 0 6px var(--sg);border:1px solid rgba(128,128,128,.35)}
+/* ガチャ: マシン自身が、淡いサイバーな光を周りに放つ */
+.shine{--lc:130,225,255;position:relative;display:flow-root;padding:14px 0}
+.shine::before{content:"";position:absolute;left:50%;top:50%;width:270px;height:270px;max-width:92%;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(closest-side,rgba(var(--lc),.62),rgba(var(--lc),.24) 55%,transparent 76%);animation:shinepulse 4.5s ease-in-out infinite;pointer-events:none}
+.shine::after{content:"";position:absolute;left:50%;top:50%;width:300px;height:300px;max-width:100%;transform:translate(-50%,-50%);background:repeating-conic-gradient(from 0deg,rgba(var(--lc),.3) 0 4deg,transparent 4deg 30deg);-webkit-mask:radial-gradient(closest-side,transparent 38%,#000 58%,transparent 98%);mask:radial-gradient(closest-side,transparent 38%,#000 58%,transparent 98%);animation:rays 45s linear infinite;pointer-events:none}
+.shine .gm{position:relative;z-index:1;filter:drop-shadow(0 0 6px rgba(var(--lc),.9)) drop-shadow(0 0 18px rgba(var(--lc),.55))}
+.shine.rb::before,.shine.rb::after{animation-name:shinepulse,rbhue}
+.shine.rb::after{animation-name:rays,rbhue}
+.shine.rb::before{animation-duration:4.5s,1.1s;animation-timing-function:ease-in-out,linear;animation-iteration-count:infinite,infinite}
+.shine.rb::after{animation-duration:45s,1.1s;animation-timing-function:linear,linear;animation-iteration-count:infinite,infinite}
+.shine.rb .gm{animation:rbglow 1.1s linear infinite}
+.shine.rb .gm.shake{animation:rbglow 1.1s linear infinite,shake .25s infinite}
+@keyframes rbhue{from{filter:hue-rotate(0deg)}to{filter:hue-rotate(360deg)}}
+@keyframes rbglow{0%{filter:drop-shadow(0 0 6px hsla(0,95%,62%,.9)) drop-shadow(0 0 18px hsla(0,95%,62%,.55))}9%{filter:drop-shadow(0 0 6px hsla(30,95%,62%,.9)) drop-shadow(0 0 18px hsla(30,95%,62%,.55))}18%{filter:drop-shadow(0 0 6px hsla(55,95%,62%,.9)) drop-shadow(0 0 18px hsla(55,95%,62%,.55))}27%{filter:drop-shadow(0 0 6px hsla(90,95%,62%,.9)) drop-shadow(0 0 18px hsla(90,95%,62%,.55))}36%{filter:drop-shadow(0 0 6px hsla(140,95%,62%,.9)) drop-shadow(0 0 18px hsla(140,95%,62%,.55))}45%{filter:drop-shadow(0 0 6px hsla(180,95%,62%,.9)) drop-shadow(0 0 18px hsla(180,95%,62%,.55))}54%{filter:drop-shadow(0 0 6px hsla(205,95%,62%,.9)) drop-shadow(0 0 18px hsla(205,95%,62%,.55))}63%{filter:drop-shadow(0 0 6px hsla(230,95%,62%,.9)) drop-shadow(0 0 18px hsla(230,95%,62%,.55))}72%{filter:drop-shadow(0 0 6px hsla(265,95%,62%,.9)) drop-shadow(0 0 18px hsla(265,95%,62%,.55))}81%{filter:drop-shadow(0 0 6px hsla(295,95%,62%,.9)) drop-shadow(0 0 18px hsla(295,95%,62%,.55))}90%{filter:drop-shadow(0 0 6px hsla(330,95%,62%,.9)) drop-shadow(0 0 18px hsla(330,95%,62%,.55))}100%{filter:drop-shadow(0 0 6px hsla(0,95%,62%,.9)) drop-shadow(0 0 18px hsla(0,95%,62%,.55))}}
+@keyframes shinepulse{0%,100%{opacity:.7;transform:translate(-50%,-50%) scale(.96)}50%{opacity:1;transform:translate(-50%,-50%) scale(1.05)}}
+@keyframes rays{to{transform:translate(-50%,-50%) rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.shake,.spin,.pop,.sov,.sov-panel,.reel,.stat.lit,.stat.lit.rb,.stat.lit b,.shine::before,.shine::after,.shine.rb::before,.shine.rb::after,.shine.rb .gm,.shine.rb .gm.shake{animation:none}}
+.cimg{display:block;max-width:100%;max-height:240px;border-radius:10px;margin-top:8px;cursor:zoom-in}
+.imgbtn{display:inline-block;border:1px dashed var(--bd);border-radius:12px;padding:8px 12px;font-size:13px;color:var(--sub);cursor:pointer}
+.zimg{display:block;max-width:100%;max-height:78vh;margin:0 auto 10px;border-radius:10px;background:#fff}
+/* 連続日数の更新: 画面の中央に、スロットの窓で大きく出す */
+.sov{position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;background:transparent;cursor:pointer}
+.sov.in{animation:sovin .2s ease-out both}
+.sov.out{animation:sovout .45s ease-in both}
+.sov-panel{min-width:230px;padding:22px 30px 18px;border-radius:24px;text-align:center;background:var(--card);border:1px solid var(--sg);box-shadow:0 0 28px var(--sg)}
+.sov.in .sov-panel{animation:panelin .3s cubic-bezier(.2,1.5,.4,1) both}
+.sov-panel.don{animation:don2 .45s cubic-bezier(.25,1.7,.4,1) both}
+.sov.out .sov-panel{animation:panelout .45s ease-in both}
+.sov-num.rb .reel{animation:rbtext .8s linear infinite}
+.sov-num.rb .reel:nth-child(2){animation-delay:-.2s}
+.sov-num.rb .reel:nth-child(3){animation-delay:-.4s}
+.sov-num.rb .reel:nth-child(4){animation-delay:-.6s}
+.sov-panel.rb{box-shadow:0 0 26px rgba(255,95,109,.45),0 0 46px rgba(98,216,255,.4)}
+@keyframes rbtext{0%{color:hsl(0,95%,62%);text-shadow:0 0 8px hsla(0,95%,62%,.6)}9%{color:hsl(30,95%,62%);text-shadow:0 0 8px hsla(30,95%,62%,.6)}18%{color:hsl(55,95%,62%);text-shadow:0 0 8px hsla(55,95%,62%,.6)}27%{color:hsl(90,95%,62%);text-shadow:0 0 8px hsla(90,95%,62%,.6)}36%{color:hsl(140,95%,62%);text-shadow:0 0 8px hsla(140,95%,62%,.6)}45%{color:hsl(180,95%,62%);text-shadow:0 0 8px hsla(180,95%,62%,.6)}54%{color:hsl(205,95%,62%);text-shadow:0 0 8px hsla(205,95%,62%,.6)}63%{color:hsl(230,95%,62%);text-shadow:0 0 8px hsla(230,95%,62%,.6)}72%{color:hsl(265,95%,62%);text-shadow:0 0 8px hsla(265,95%,62%,.6)}81%{color:hsl(295,95%,62%);text-shadow:0 0 8px hsla(295,95%,62%,.6)}90%{color:hsl(330,95%,62%);text-shadow:0 0 8px hsla(330,95%,62%,.6)}100%{color:hsl(0,95%,62%);text-shadow:0 0 8px hsla(0,95%,62%,.6)}}
+.sov-label{font-size:13px;letter-spacing:.3em;color:var(--sub);margin-bottom:6px}
+.sov-num{display:flex;justify-content:center;gap:6px;color:var(--sc);text-shadow:0 0 8px var(--sg);font-weight:800;font-size:96px;line-height:1.05;-webkit-font-smoothing:antialiased;text-rendering:geometricPrecision}
+.reel{display:inline-block;min-width:.66em;padding:0 .06em;border-radius:12px}
+.reel.rolling{animation:kacha .09s linear infinite}
+.reel.stop{animation:thunk .22s ease-out}
+.sov-unit{font-size:18px;color:var(--sub);margin-top:2px;letter-spacing:.2em}
+@keyframes sovin{from{opacity:0}to{opacity:1}}
+@keyframes sovout{from{opacity:1}to{opacity:0}}
+@keyframes panelin{from{transform:scale(.85);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes panelout{from{transform:translate(0,0) scale(1);opacity:1}to{transform:translate(var(--dx,0px),var(--dy,0px)) scale(.12);opacity:0}}
+@keyframes don2{0%{transform:scale(1)}40%{transform:scale(1.06)}100%{transform:scale(1)}}
+@keyframes thunk{0%{transform:translateY(-6px)}100%{transform:translateY(0)}}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;background:var(--card);border-top:1px solid var(--bd);padding:6px 8px calc(6px + env(safe-area-inset-bottom,0px))}
+nav button{background:transparent;color:var(--sub);padding:8px 2px;font-size:12px}
+nav button.on{color:var(--ac);font-weight:700}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<nav id="nav"></nav>
+<script>
+'use strict';
+/* ===== 定数 ===== */
+var KEY = 'fukushu-v1', PREV = 'fukushu-v1-prev', BROKEN = 'fukushu-v1-broken';
+var OPTS = [1, 3, 7, 11, 14, 18, 21];            // 復習間隔の候補（日）
+var SYM = ['×', '△', '○', '◎'];                  // 手応えの記号
+var COLORS = ['--r0', '--r1', '--r2', '--r3'];
+var TABS = [['today', '復習'], ['add', '追加'], ['list', '学習中'], ['sched', '予定'], ['gacha', 'ガチャ'], ['set', '設定']];
+var RSORTS = [['due', '期限が古い順'], ['smart', 'おすすめ順'], ['weak', '手応えが悪い順'], ['rand', 'ランダム順'], ['tag', 'タグ順']];
+var THEMES = [   // [キー, 表示名, 見本の色1, 見本の色2]。先頭の「自動」は、枠の右上に別に置く。残り12色は6×2：上の段は明るい色合い、下の段は暗い色合い
+  ['auto', '自動', '#f6f5f1', '#151514'],
+  ['light', '白', '#f6f5f1', '#3b5bdb'], ['sepia', 'セピア', '#f4ecd8', '#b5651d'], ['forest', 'グリーン', '#eef4ec', '#2f8f4e'], ['sakura', 'ピンク', '#fbf0f3', '#d6567f'], ['lavender', 'モーブ', '#f3f0fa', '#7c5cd6'], ['smoke', 'スモーク', '#eef2f6', '#5b86b5'],
+  ['dark', '黒', '#151514', '#748ffc'], ['cocoa', 'ココア', '#16110e', '#f2b27a'], ['sage', 'セージ', '#0f1512', '#8fd0a8'], ['rose', 'ローズ', '#141012', '#f48fb1'], ['violet', 'パープル', '#1a1426', '#a98bff'], ['ocean', 'ブルー', '#0f1b2d', '#5aa9ff']
+];
+var YURU_OLD = 14;   // 期限切れがこの日数以上のゆる枠は、提案で先に出す
+var YURU_WARN = 30;   // ゆる枠の期限切れが、これ以上たまったら警告
+var YURU_DAILY_DEFAULT = 5;   // ゆる枠を、1日に提案する最大枚数の初期値（設定タブで変えられる）
+var GLOW_SEC = 6;   // 連続日数の数字が光っている時間（秒）。そのあと元の見た目に戻る
+var SCOLORS = [   // 連続日数の色（w=出る確率%、合計100。更新のたびに抽選）と、その日のガチャの基本あたり確率(%)。少しサイバーで、控えめな光
+  { key: 'white', name: '白', rate: 20, w: 20, main: '#eef3ff', glow: 'rgba(214,226,255,.45)', rgb: '214,226,255' },
+  { key: 'green', name: '緑', rate: 30, w: 20, main: '#5ee6a8', glow: 'rgba(94,230,168,.42)', rgb: '94,230,168' },
+  { key: 'cyan', name: '水色', rate: 40, w: 20, main: '#62d8ff', glow: 'rgba(98,216,255,.42)', rgb: '98,216,255' },
+  { key: 'purple', name: '紫', rate: 50, w: 20, main: '#b794ff', glow: 'rgba(183,148,255,.42)', rgb: '183,148,255' },
+  { key: 'gold', name: 'オレンジ金', rate: 60, w: 18, main: '#ffbe55', glow: 'rgba(255,190,85,.45)', rgb: '255,190,85' },
+  { key: 'rainbow', name: '虹', rate: 100, w: 2, main: '#ff6bd6', glow: 'rgba(255,120,220,.5)', rgb: '255,95,109' }   // 出る確率2%・必ず当たり
+];
+var SORTS = [   // 学習中タブの並び。[キー, 名前, 比較関数（1つ目の向き）, [1つ目の向きの名前, 逆向きの名前]]
+  ['due', '次回の期限', function (a, b) { return byDue(a, b); }, ['近い順', '遠い順']],
+  ['late', '期限が切れてからの日数', function (a, b) { return daysLate(b) - daysLate(a); }, ['長い順', '短い順']],
+  ['created', '追加日', function (a, b) { return b.created - a.created; }, ['新しい順', '古い順']],
+  ['n', '復習回数', function (a, b) { return b.n - a.n; }, ['多い順', '少ない順']],
+  ['iv', '間隔（定着の目安）', function (a, b) { return b.iv - a.iv; }, ['長い順', '短い順']],
+  ['weak', '手応え', function (a, b) { return weakN(b) - weakN(a) || cntR(b, 0) - cntR(a, 0); }, ['悪い順', '良い順']],
+  ['tag', 'タグ', function (a, b) { return (a.tags[0] || '~').localeCompare(b.tags[0] || '~'); }, ['タグ順']]
+];
+var SORT_OLD = { 'new': ['created', 0], old: ['created', 1], nmore: ['n', 0], nless: ['n', 1], ivlong: ['iv', 0], ivshort: ['iv', 1], good: ['weak', 1] };   // 古い保存データの並びを、基準＋向きに直す対応表
+
+/* ===== 状態（保存されるデータ S ／ 画面の状態 ui ／ タグ絞り込み F） ===== */
+var S = { items: [], log: {}, sort: 'due' };       // 保存されるデータ
+var ui = { tab: 'today', queue: [], shown: {}, pick: {}, filter: '', openId: null, delId: null, pending: null, msg: '', bk: '', addTag: [], editTag: [], addYuru: false, editYuru: false, yuruIds: [], bulk: false, bsel: {}, bpanel: '', bmsg: '', btmode: 'add', delBulk: false, bconf: null, editPrize: null, perr: '', sbest: false, df: '', db: '', def: null, fopen: false, delTag: null, delPrize: null, sel: {}, anim: false, from: '', err: '', hdate: '', hsym: 2, sw: 0, sday: null, sanim: false, sdig: [], sstop: 0, srcol: null, sin: false, sdx: 0, sdy: 0, pimg: { add: { f: null, b: null }, edit: { f: undefined, b: undefined } }, busy: false, zoom: null, imgStat: null, imsg: '', sgo: false, sstart: 0 };
+var KDEF = { r: 'normal', l: 'all', s: 'normal' };   // 絞込みの「種類」の初期値（復習は通常のみ。一覧・予定はすべて）
+var F = { r: { tags: [], mode: 'and', kind: 'normal' }, l: { tags: [], mode: 'and', kind: 'all' }, s: { tags: [], mode: 'and', kind: 'normal' } };   // タグ絞り込みの条件（復習用・一覧用・予定用）
+
+/* ===== ユーティリティ ===== */
+function $(id) { return document.getElementById(id); }
+function ymd(d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+function today() { return ymd(new Date()); }
+function key(d) { return ymd(d) + 'T' + String(d.getHours()).padStart(2, '0') + ':' + String(d.getMinutes()).padStart(2, '0'); }
+function nowKey() { return key(new Date()); }                                   // 例: 2026-11-22T13:05（日付だけの期限とも文字で比べられる）
+function addDays(s, n) { var d = new Date(s + 'T00:00:00'); d.setDate(d.getDate() + n); return ymd(d); }
+function md(d) { return d.slice(5, 10).replace('-', '/'); }   // '2026-11-22' → '11/22'
+function dueAfter(n) { return n < 1 ? key(new Date(Date.now() + n * 86400000)) : addDays(today(), n); }   // 1日未満は時刻つき
+function ivLabel(n) { return n < 1 ? Math.round(n * 24) + '時間後' : n + '日後'; }
+function ivText(it) { return ivLabel(it.iv); }
+function dueLabel(i) { return i.due <= nowKey() ? '今日' : (i.due.length > 10 ? i.due.slice(5).replace('T', ' ') : i.due); }
+function esc(t) { return String(t == null ? '' : t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+function byId(id) { return S.items.find(function (i) { return i.id === id; }); }
+function toggle(arr, v) { return arr.indexOf(v) >= 0 ? arr.filter(function (x) { return x !== v; }) : arr.concat([v]); }
+function shuffle(a) {
+  for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; }
+  return a;
+}
+
+/* ===== 手応えの記録 ===== */
+function sym(r) { return r == null ? '指' : SYM[r]; }
+function cntR(i, r) { return i.hist.filter(function (x) { return x.r === r; }).length; }   // 記号rの回数
+function weakN(i) { return cntR(i, 0) + cntR(i, 1); }
+function symStr(it, k) { return it.hist.slice(-k).map(function (x) { return sym(x.r); }).join(' '); }
+function symOptions(sel) {
+  var o = SYM.map(function (s, r) { return '<option value="' + r + '"' + (sel === r ? ' selected' : '') + '>' + s + '</option>'; }).join('');
+  return sel == null ? o + '<option value="" selected>指</option>' : o;
+}
+function sortHist(it) { it.hist.sort(function (a, b) { return a.d < b.d ? -1 : a.d > b.d ? 1 : 0; }); }
+
+/* ===== 保存と読み込み（旧バージョンのデータもここで整える） ===== */
+var NOSAVE = false;   // 壊れたデータの控えが作れなかったとき、上書きしないように保存を止める
+function save() {
+  if (NOSAVE) { ui.err = '保存データを読み込めなかったため、保存を止めています。上の案内を確認してください。'; return false; }
+  try { localStorage.setItem(KEY, JSON.stringify(S)); ui.err = ''; return true; }
+  catch (e) { ui.err = '保存できませんでした。容量がいっぱいかもしれません。'; return false; }
+}
+function load() {
+  var raw = null, d = null, bad = false;
+  try { raw = localStorage.getItem(KEY); } catch (e) {}
+  if (raw) {
+    try { d = JSON.parse(raw); } catch (e) { bad = true; }
+    if (!bad && (!d || typeof d !== 'object' || Array.isArray(d) || (d.items !== undefined && !Array.isArray(d.items)))) bad = true;
+    if (bad) {   // 壊れたデータは消さずに、別の場所へ残す（残せなければ、保存を止める）
+      ui.brokenRaw = raw;
+      try { localStorage.setItem(BROKEN, raw); } catch (e) { NOSAVE = true; }
+    } else S = d;
+  }
+  normalize();
+  try { ui.broken = NOSAVE || localStorage.getItem(BROKEN) !== null; } catch (e) {}
+}
+function brokenText() { try { return ui.brokenRaw || localStorage.getItem(BROKEN) || ''; } catch (e) { return ui.brokenRaw || ''; } }
+function brokenCard() {
+  if (!ui.broken) return '';
+  var h = '<div class="card" style="border-color:var(--r0)"><b style="color:var(--r0)">保存データを読み込めませんでした</b>'
+    + '<p class="note">壊れていたデータは、消さずに別の場所へ残してあります。いまは新しいデータで始まっています。「中身を表示」で見られるので、全部選んでコピーし、手元に控えてください。</p>'
+    + (NOSAVE ? '<p class="note" style="color:var(--r0)">残す場所が足りなかったため、保存を止めています。先に中身をコピーして控えてから、「控えを削除」を押してください。</p>' : '')
+    + '<button class="ghost" data-act="brokenShow">' + (ui.brokenShow ? '閉じる' : '中身を表示') + '</button> '
+    + '<button class="ghost" data-act="brokenAsk">控えを削除</button>';
+  if (ui.brokenShow) h += '<textarea readonly style="margin-top:8px">' + esc(brokenText()) + '</textarea>';
+  return h + '</div>';
+}
+function normalize() {
+  if (!S.items) S.items = [];
+  if (!S.log) S.log = {};
+  delete S.gdraw;   // 当たり外れの記録は、なくした（保存されていた分も消す）
+  S.rec = recFix(S.rec);
+  S.recShow = S.recShow !== false;   // ★を表示するか（初期は表示）
+  S.lastBackup = /^\d{4}-\d{2}-\d{2}$/.test(S.lastBackup) ? S.lastBackup : '';   // 前回の書き出しの日
+  S.yuruDaily = Math.round(+S.yuruDaily);
+  if (!(S.yuruDaily >= 1 && S.yuruDaily <= 99)) S.yuruDaily = YURU_DAILY_DEFAULT;
+  S.best = Math.max(Math.round(+S.best) || 0, (S.streak && S.streak.count) || 0);   // 最長連続日数
+  if (typeof S.ndDay !== 'string') S.ndDay = '';   // 通常カードの期限が来ていたのを見た日
+  if (!S.logN) { S.logN = {}; if (S.log[today()]) S.logN[today()] = S.log[today()]; }   // 通常カードの復習数（連続日数の判定用）
+  if (!Array.isArray(S.tags)) S.tags = [];
+  if (!RSORTS.some(function (r) { return r[0] === S.rsort; })) S.rsort = 'due';
+  if (!Array.isArray(S.prizes)) S.prizes = [];
+  if (!S.pweights || typeof S.pweights !== 'object' || Array.isArray(S.pweights)) S.pweights = {};
+  (function () { var pw = {}; S.prizes.forEach(function (n) { var w = Math.round(+S.pweights[n]); if (w >= 2) pw[n] = Math.min(w, 5); }); S.pweights = pw; })();   // ×1は初期値なので持たない
+  delete S.gacha;   // 選んだあたりの記録は、なくした（保存されていた分も消す）
+  if (!S.lastDraw) S.lastDraw = null;
+  S.prizeRandom = !!S.prizeRandom;
+  if (!S.streak || typeof S.streak.count !== 'number' || typeof S.streak.last !== 'string') S.streak = legacyStreak();   // { count, last(最後に更新した日), color }
+  if (!scolor(S.streak.color)) S.streak.color = 'white';
+  delete S.flink;   // 条件の共有は廃止
+  if (!THEMES.some(function (t) { return t[0] === S.theme; })) S.theme = 'auto';
+  var so = SORT_OLD[S.sort];
+  if (so) { S.sort = so[0]; S.sortDir = so[1]; }
+  if (!SORTS.some(function (s) { return s[0] === S.sort; })) { S.sort = 'due'; S.sortDir = 0; }
+  S.sortDir = S.sortDir === 1 && sortDef(S.sort)[3].length > 1 ? 1 : 0;   // 0=1つ目の向き、1=逆向き
+  if (!SORTS.some(function (s) { return s[0] === S.ssort; })) { S.ssort = 'due'; S.ssortDir = 0; }   // 予定タブの並び（その日の中の順番）
+  S.ssortDir = S.ssortDir === 1 && sortDef(S.ssort)[3].length > 1 ? 1 : 0;
+  S.items.forEach(function (i) {
+    if (i.n == null) i.n = i.reps || 0;
+    if (!(i.iv > 0)) i.iv = i.interval > 0 ? i.interval : 1;
+    if (!Array.isArray(i.hist)) i.hist = [];
+    i.hist.forEach(function (x) { if (x && typeof x.m !== 'undefined') { if (typeof x.m === 'string' && x.m) x.m = x.m.slice(0, 200); else delete x.m; } });   // 記録のメモ
+    i.back = i.back || '';
+    i.yuru = !!i.yuru;   // ゆる枠か
+    i.hasF = !!i.hasF; i.hasB = !!i.hasB;   // 画像があるか（画像そのものは IndexedDB に保存）
+    if (!Array.isArray(i.tags)) i.tags = i.tag ? [i.tag] : [];   // 旧形式（タグ1つ）から複数タグへ
+    i.tags = i.tags.filter(function (g) { return typeof g === 'string' && g; });
+    delete i.tag;
+    delete i.imgF; delete i.imgB;   // 画像機能は取り消し済み（保存されていた画像は削除）
+    if (!i.created) i.created = parseInt(String(i.id).slice(0, 8), 36) || 0;
+    if (typeof i.due !== 'string' || i.done || i.learning || i.due > '9000') i.due = today();
+    ['interval', 'step', 'done', 'learning', 'reps'].forEach(function (k) { delete i[k]; });
+    i.tags.forEach(function (g) { if (S.tags.indexOf(g) < 0) S.tags.push(g); });
+  });
+}
+
+/* ===== バックアップ ===== */
+function readPrev() {
+  try { var r = localStorage.getItem(PREV); return r ? JSON.parse(r) : null; } catch (e) { return null; }
+}
+// 書き出し・復元で引き継ぐ項目の一覧。新しい保存項目を足したら、必ずここにも足す（テストが見張っています）。
+// 引き継がない項目: ndDay・lastBackup（その端末の状態なので）
+var SAVE_KEYS = ['items', 'log', 'logN', 'tags', 'prizes', 'pweights', 'prizeRandom', 'lastDraw', 'streak', 'best', 'theme', 'sort', 'sortDir', 'ssort', 'ssortDir', 'rsort', 'yuruDaily', 'rec', 'recShow'];
+function importData(d, ok) {
+  var o = {};
+  SAVE_KEYS.forEach(function (k) { if (d[k] !== undefined) o[k] = d[k]; });
+  o.items = ok;
+  o.log = d.log && typeof d.log === 'object' ? d.log : {};
+  o.tags = Array.isArray(d.tags) ? d.tags.filter(function (x) { return typeof x === 'string'; }) : [];
+  o.prizes = Array.isArray(d.prizes) ? d.prizes.filter(function (x) { return typeof x === 'string'; }) : [];
+  o.pweights = d.pweights && typeof d.pweights === 'object' ? d.pweights : {};
+  if (!(d.logN && typeof d.logN === 'object')) delete o.logN;
+  return o;
+}
+var BACKUP_DAYS = 30;   // 前回の書き出しから、この日数たつと案内する
+function backupAge() {   // 前回の書き出しから何日か（書き出したことがなければ、いちばん古いカードの追加日から）。カードがなければ null
+  var base = S.lastBackup;
+  if (!base) {
+    var m = 0;
+    S.items.forEach(function (i) { if (i.created && (!m || i.created < m)) m = i.created; });
+    if (!m) return null;
+    base = ymd(new Date(m));
+  }
+  return Math.round((new Date(today() + 'T00:00:00') - new Date(base + 'T00:00:00')) / 86400000);
+}
+function backupDue() { var a = backupAge(); return a !== null && a >= BACKUP_DAYS; }
+function markBackup() { S.lastBackup = today(); save(); }   // 書き出した日を記録する
+function backupLine() {   // 設定タブの「前回の書き出し」
+  var a = backupAge();
+  return '<p class="note" style="margin:0 0 10px;color:var(--tx)">前回の書き出し：' + (S.lastBackup ? S.lastBackup + '（' + a + '日前）' : 'まだありません')
+    + (backupDue() ? '<br><span style="color:var(--r0)">' + BACKUP_DAYS + '日以上たっています。書き出しましょう。</span>' : '') + '</p>';
+}
+function backupBanner() {   // 復習タブの上の、バックアップの案内（「あとで」で、この開いている間だけ非表示）
+  if (!backupDue() || ui.bkLater) return '';
+  var a = backupAge();
+  return '<div class="card" style="border-color:var(--r0)"><b style="color:var(--r0);font-size:14px">バックアップの時期です</b><p class="note" style="margin:4px 0 10px">'
+    + (S.lastBackup ? '前回の書き出しから' + a + '日たちました。' : 'まだバックアップを書き出していません（最初のカードから' + a + '日）。') + '設定タブで書き出しましょう。</p>'
+    + '<div style="display:flex;gap:6px"><button data-act="bkgo" style="flex:1;margin:0">設定を開く</button><button class="ghost" data-act="bklater" style="flex:1;margin:0">あとで</button></div></div>';
+}
+function backupJson() { return JSON.stringify(S, function (k, v) { return k === 'hasF' || k === 'hasB' ? undefined : v; }); }   // 画像の印は書き出さない
+function blobToDataUrl(blob) { return new Promise(function (res, rej) { var r = new FileReader(); r.onload = function () { res(r.result); }; r.onerror = function () { rej(r.error); }; r.readAsDataURL(blob); }); }
+function dataUrlToBlob(u) {
+  try {
+    var m = /^data:(image\/[\w.+-]+);base64,(.*)$/.exec(u);
+    if (!m) return null;
+    var bin = atob(m[2]), a = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) a[i] = bin.charCodeAt(i);
+    return new Blob([a], { type: m[1] });
+  } catch (e) { return null; }
+}
+function hasImgs() { return !!IMG.ok && S.items.some(function (i) { return i.hasF || i.hasB; }); }
+function backupFilePayload() {   // ファイルに入れる中身（画像つき）。画像が読めなくても、文字のデータは書き出す
+  if (!hasImgs()) return Promise.resolve({ json: backupJson(), n: 0 });
+  return imgAll().then(function (recs) {
+    var ids = {};
+    S.items.forEach(function (i) { ids[i.id] = true; });
+    return Promise.all(recs.filter(function (r) { return ids[r.cardId]; }).map(function (r) { return blobToDataUrl(r.blob).then(function (u) { return [r.key, u]; }); }));
+  }).then(function (pairs) {
+    var o = JSON.parse(backupJson());
+    o.images = {};
+    pairs.forEach(function (q) { o.images[q[0]] = q[1]; });
+    return { json: JSON.stringify(o), n: pairs.length };
+  }).catch(function () { return { json: backupJson(), n: 0, failed: true }; });
+}
+function imgNote(p) { return p.failed ? '（画像は読み込めなかったので、文字のデータだけです）' : p.n ? '（画像' + p.n + '枚つき）' : ''; }
+function backupDownload(p) {   // ダウンロードで保存する。できなければ、テキストの枠に出す（画像なし）
+  try {
+    var url = URL.createObjectURL(new Blob([p.json], { type: 'application/json' })), a = document.createElement('a');
+    a.href = url; a.download = p.name; document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(url); }, 10000);
+    ui.msg = 'ファイルをダウンロードしました（' + p.name + '）' + imgNote(p) + '。保存先を確認してください。'; markBackup();
+  } catch (e) { ui.bk = backupJson(); ui.msg = 'ファイルにできなかったので、下のテキストに出しました（画像は含まれません）。'; markBackup(); }
+  render();
+}
+function shareBackup(p, again) {   // 共有メニューへ渡す。だめならダウンロード
+  if (p.file && navigator.canShare && navigator.canShare({ files: [p.file] })) {
+    return navigator.share({ files: [p.file], title: '復習アプリのバックアップ' }).then(function () {
+      markBackup(); ui.bkReady = null;
+      ui.msg = '書き出しました（' + p.name + '）' + imgNote(p) + '。共有メニューの「ファイルに保存」などで、保存先を選んでください。'; render();
+    }, function (e) {
+      if (e && e.name === 'AbortError') return;   // やめたときは何もしない
+      if (e && e.name === 'NotAllowedError' && !again) {   // 画像をまとめている間に、ボタンを押した許可が切れた → もう1回押してもらう
+        ui.bkReady = p; ui.msg = '書き出しの準備ができました' + imgNote(p) + '。下の「保存先を選ぶ」を押してください。'; render(); return;
+      }
+      ui.bkReady = null; backupDownload(p);
+    });
+  }
+  backupDownload(p); return Promise.resolve();
+}
+function exportFile() {   // ファイルに書き出す：共有メニュー → ダウンロード → テキスト、の順に試す
+  var name = 'fukushu-backup-' + today() + '.json';
+  ui.msg = ''; ui.bkReady = null;
+  if (hasImgs()) { ui.msg = '画像をまとめています…'; render(); }
+  return backupFilePayload().then(function (p) {
+    p.name = name;
+    try { p.file = new File([p.json], name, { type: 'application/json' }); } catch (e) { p.file = null; }
+    return shareBackup(p);
+  });
+}
+function pickImages(map, items) {   // 書き出しファイルの画像のうち、使えるものだけ（存在するカードの、問題・答えの画像）
+  var ids = {}, out = {}, n = 0;
+  if (!map || typeof map !== 'object') return null;
+  items.forEach(function (i) { ids[i.id] = true; });
+  Object.keys(map).forEach(function (k) {
+    var m = /^(.+):([fb])$/.exec(k), v = map[k];
+    if (m && ids[m[1]] && typeof v === 'string' && v.indexOf('data:image/') === 0 && v.length < 14000000) { out[k] = v; n++; }
+  });
+  return n ? out : null;
+}
+function restoreImages(map) {   // ファイルの画像を、まだない分だけ書き込む（いまある画像は、そのまま）。書き込めた枚数を返す
+  var keys = Object.keys(map || {});
+  if (!keys.length || !IMG.ok) return Promise.resolve(0);
+  return imgAll().then(function (recs) {
+    var have = {}, n = 0;
+    recs.forEach(function (r) { have[r.key] = true; });
+    return keys.filter(function (k) { return !have[k]; }).reduce(function (pr, k) {
+      return pr.then(function () {
+        var b = dataUrlToBlob(map[k]);
+        if (!b) return;
+        return imgPut(k, b, k.slice(0, -2)).then(function () { n++; });
+      });
+    }, Promise.resolve()).then(function () { return n; });
+  });
+}
+function importFile(input) {   // ファイルを選んで復元する（確認の画面は、テキストの復元と同じ）
+  var f = input.files && input.files[0];
+  if (!f) return;
+  var read = f.text ? f.text() : new Promise(function (res, rej) { var r = new FileReader(); r.onload = function () { res(r.result); }; r.onerror = rej; r.readAsText(f); });
+  input.value = '';   // 同じファイルを、もう一度選べるように
+  read.then(function (t) { checkImport(t); render(); }).catch(function () { ui.msg = 'ファイルを読み込めませんでした。'; render(); });
+}
+function checkImport(src) {   // src があればファイルの中身、なければテキスト欄の中身
+  var fromFile = src !== undefined, txt = fromFile ? src : $('bk').value, d;
+  if (!fromFile) ui.bk = txt;
+  ui.msg = '';
+  if (!txt.trim()) { ui.msg = fromFile ? 'ファイルが空です。' : '復元したいデータを、上のボックスに貼り付けてください。'; return; }
+  try { d = JSON.parse(txt); } catch (e) { ui.msg = fromFile ? 'このファイルは、書き出したバックアップではないようです。' : 'データの形式が正しくありません。書き出したデータをそのまま貼り付けてください。'; return; }
+  if (!d || !Array.isArray(d.items)) { ui.msg = 'このアプリの書き出しデータではないようです。'; return; }
+  var ok = d.items.filter(function (i) { return i && typeof i.id === 'string' && typeof i.front === 'string' && i.front.trim(); });
+  ui.pending = { kind: 'import', cards: ok.length, skipped: d.items.length - ok.length,
+    data: importData(d, ok), images: pickImages(d.images, ok) };
+}
+function askUndo() {
+  var p = readPrev();
+  if (p && Array.isArray(p.items)) ui.pending = { kind: 'undo', cards: p.items.length, skipped: 0, data: p };
+}
+function applyPending() {
+  var p = ui.pending, before = JSON.stringify(S);
+  S = p.data; normalize(); S.lastBackup = today();   // 復元した日を、バックアップした日とする
+  try { localStorage.setItem(PREV, before); } catch (e) {}
+  save(); buildQueue();
+  var pimgs = p.images;
+  if (IMG.ok) restoreImages(pimgs).then(function (n) {   // ファイルの画像を書き込む。同じ端末なら、同じIDのカードに画像がつながる
+    if (n) ui.msg = ui.msg.replace('枚）', '枚・画像' + n + '枚）');
+  }, function () { ui.err = '画像の一部を復元できませんでした。'; }).then(function () { return imgSync(); }).catch(noop);
+  ui.msg = (p.kind === 'undo' ? '復元前の状態に戻しました' : '復元しました') + '（カード' + S.items.length + '枚）';
+  ui.pending = null;
+}
+
+/* ===== 画像（IndexedDB に保存。カードには「あるかどうか」の印 hasF / hasB だけ持たせる） ===== */
+var IMG = { ok: !!window.indexedDB, db: null, urls: {} };   // urls: 表示用に作った一時URLの置き場（key → url）
+var IMG_MAX_PX = 800, IMG_QUALITY = 0.65, IMG_MAX_BYTES = 20 * 1024 * 1024;
+function noop() {}
+function imgOpen() {
+  if (IMG.db) return Promise.resolve(IMG.db);
+  return new Promise(function (resolve, reject) {
+    var rq;
+    try { rq = indexedDB.open('fukushu-img', 1); } catch (e) { return reject(e); }
+    rq.onupgradeneeded = function () { rq.result.createObjectStore('imgs', { keyPath: 'key' }); };
+    rq.onsuccess = function () { IMG.db = rq.result; IMG.db.onclose = function () { IMG.db = null; }; resolve(IMG.db); };
+    rq.onerror = function () { reject(rq.error || new Error('open failed')); };
+    rq.onblocked = function () { reject(new Error('blocked')); };
+  });
+}
+function imgTx(mode, fn) {   // 1回のやり取り。fn(store) が返すリクエストの結果を、完了後に返す。失敗は reject
+  return imgOpen().then(function (db) {
+    return new Promise(function (resolve, reject) {
+      var tx = db.transaction('imgs', mode), out, rq;
+      tx.oncomplete = function () { resolve(out); };
+      tx.onerror = tx.onabort = function () { reject(tx.error || new Error('tx failed')); };
+      rq = fn(tx.objectStore('imgs'));
+      if (rq) rq.onsuccess = function () { out = rq.result; };
+    });
+  });
+}
+function imgPut(key, blob, cardId) { return imgTx('readwrite', function (st) { return st.put({ key: key, cardId: cardId, face: key.slice(-1), size: blob.size, blob: blob }); }); }
+function imgGet(key) { return imgTx('readonly', function (st) { return st.get(key); }); }
+function imgDel(keys) { return imgTx('readwrite', function (st) { keys.forEach(function (k) { st.delete(k); }); }); }
+function imgAll() { return imgTx('readonly', function (st) { return st.getAll(); }); }
+function revokeUrl(k) { if (IMG.urls[k]) { URL.revokeObjectURL(IMG.urls[k]); delete IMG.urls[k]; } }
+function persistStorage() {   // ブラウザに、データを自動で消さないでほしいと頼む。結果は、設定に出す
+  try {
+    if (navigator.storage && navigator.storage.persist) return navigator.storage.persist().then(function (ok) { ui.persisted = ok ? 'yes' : 'no'; }, function () { ui.persisted = 'no'; });
+  } catch (e) {}
+  ui.persisted = 'na'; return Promise.resolve();
+}
+function persistLine() {   // 設定の「自動削除からの保護」
+  var st = ui.persisted, t = st === 'yes' ? '有効' : st === 'no' ? 'まだ有効になっていません（ブラウザが決めます）' : st === 'na' ? 'このブラウザは未対応です' : '確認中';
+  return '<p class="note" style="margin:0 0 10px;color:var(--tx)">データの自動削除からの保護：' + t + '</p>'
+    + (st === 'no' ? '<button class="ghost" data-act="persistretry" style="width:auto;padding:4px 14px;font-size:13px;margin:0 0 10px">もう一度頼む</button>' : '');
+}
+
+function compressImage(file) {   // 長辺 IMG_MAX_PX・JPEG に縮める（写真の向きは、ブラウザが自動で直す）
+  return new Promise(function (resolve, reject) {
+    if (file.size > IMG_MAX_BYTES) return reject(new Error('big'));
+    var url = URL.createObjectURL(file), im = new Image();
+    im.onload = function () {
+      var k = Math.min(1, IMG_MAX_PX / Math.max(im.naturalWidth, im.naturalHeight));
+      var w = Math.max(1, Math.round(im.naturalWidth * k)), h = Math.max(1, Math.round(im.naturalHeight * k));
+      var c = document.createElement('canvas'), x;
+      c.width = w; c.height = h;
+      x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, w, h); x.drawImage(im, 0, 0, w, h);
+      URL.revokeObjectURL(url);
+      c.toBlob(function (b) { b ? resolve(b) : reject(new Error('encode')); }, 'image/jpeg', IMG_QUALITY);
+    };
+    im.onerror = function () { URL.revokeObjectURL(url); reject(new Error('load')); };
+    im.src = url;
+  });
+}
+function imgSync() {   // 画像の有無を、IndexedDB の中身に合わせる（復元・不具合のあとでも、表示がずれないように）
+  return imgAll().then(function (recs) {
+    var has = {}, ids = {}, bytes = 0, changed = false;
+    recs.forEach(function (r) { has[r.key] = true; bytes += r.size || 0; });
+    S.items.forEach(function (i) {
+      var f = !!has[i.id + ':f'], b = !!has[i.id + ':b'];
+      ids[i.id] = true;
+      if (i.hasF !== f || i.hasB !== b) { i.hasF = f; i.hasB = b; changed = true; }
+    });
+    ui.imgStat = { count: recs.length, bytes: bytes, orphans: recs.filter(function (r) { return !ids[r.cardId]; }).length };
+    if (changed) save();
+    render();
+  });
+}
+function imgInit() { imgOpen().then(imgSync).catch(function () { IMG.ok = false; render(); }); }   // 使えない環境でも、アプリは止めない
+function imgClean() {   // 使われていない画像（カードがもうないもの）を消す
+  imgAll().then(function (recs) {
+    var ids = {}, dead;
+    S.items.forEach(function (i) { ids[i.id] = true; });
+    dead = recs.filter(function (r) { return !ids[r.cardId]; }).map(function (r) { return r.key; });
+    if (!dead.length) { ui.imsg = '整理する画像はありません。'; return; }
+    return imgDel(dead).then(function () { dead.forEach(revokeUrl); ui.imsg = dead.length + '枚の画像を整理しました。'; });
+  }).then(imgSync).catch(function () { ui.err = '画像を整理できませんでした。'; render(); });
+}
+function imgFail(keys) {   // 保存に失敗したとき（容量がいっぱいなど）。途中まで入った画像は消して、アプリは続ける
+  ui.busy = false;
+  ui.err = '画像を保存できませんでした。端末の保存領域がいっぱいかもしれません。画像を減らすか、設定で整理してください。';
+  if (keys && keys.length) imgDel(keys).catch(noop);
+  render();
+}
+function resetPimg(scope) {   // 選びかけの画像を捨てる
+  ['f', 'b'].forEach(function (face) {
+    var cur = ui.pimg[scope][face];
+    if (cur && cur.url) URL.revokeObjectURL(cur.url);
+    ui.pimg[scope][face] = scope === 'add' ? null : undefined;   // add: なし / edit: 変更なし
+  });
+}
+function imgOps(st, card) {   // 保存するときにやること: [{ face, blob }]（blob が null なら削除）
+  var ops = [];
+  ['f', 'b'].forEach(function (face) {
+    var v = st[face];
+    if (v === undefined) return;
+    if (v === null) { if (card && card['has' + face.toUpperCase()]) ops.push({ face: face, blob: null }); }
+    else ops.push({ face: face, blob: v.blob });
+  });
+  return ops;
+}
+function putImgs(id, ops) {
+  persistStorage();
+  return Promise.all(ops.map(function (op) {
+    revokeUrl(id + ':' + op.face);
+    return op.blob ? imgPut(id + ':' + op.face, op.blob, id) : imgDel([id + ':' + op.face]);
+  }));
+}
+function loadImgs() {   // 画面に出ている画像だけ、IndexedDB から読んで表示する
+  var els = document.querySelectorAll('img[data-k]');
+  Array.prototype.forEach.call(els, function (el) {
+    var k = el.dataset.k;
+    if (IMG.urls[k]) { el.src = IMG.urls[k]; return; }
+    imgGet(k).then(function (rec) {
+      if (!rec) { el.style.display = 'none'; return; }
+      el.src = IMG.urls[k] || (IMG.urls[k] = URL.createObjectURL(rec.blob));
+    }).catch(function () { el.style.display = 'none'; });
+  });
+}
+
+/* ===== カードの操作 ===== */
+function dayReset() {   // 日が変わったら、復習の「種類」を通常のみに戻す（ゆる枠が最初から出ないように）
+  var t = today();
+  if (ui.kday === t) return false;
+  var had = ui.yuruIds.length > 0;
+  ui.kday = t; ui.yuruIds = [];
+  if (F.r.kind === KDEF.r) return had;
+  F.r.kind = KDEF.r;
+  return true;
+}
+function yuruDaily() { return S.yuruDaily >= 1 ? S.yuruDaily : YURU_DAILY_DEFAULT; }   // 1日に提案するゆる枠の上限
+var _oc = { d: '', c: '' };   // 「YURU_OLD日前」の日付を、1日1回だけ計算して覚えておく
+function yuruOld(i) {   // 期限切れが YURU_OLD 日以上のゆる枠
+  var t = today();
+  if (_oc.d !== t) { _oc.d = t; _oc.c = addDays(t, -YURU_OLD); }
+  return !!i.yuru && i.due.slice(0, 10) <= _oc.c;
+}
+// 「通常カードの期限が来ている」の定義は、ここだけ（今日の復習・連続日数・ガチャが同じ判定を使う）
+function normalDueItems() { var now = nowKey(); return S.items.filter(function (i) { return !i.yuru && i.due <= now; }); }
+function hasNormalDue() { var now = nowKey(); return S.items.some(function (i) { return !i.yuru && i.due <= now; }); }
+function yuruPool() { var now = nowKey(); return S.items.filter(function (i) { return i.yuru && i.due <= now && tagsMatch(i, F.r, true); }); }   // 期限が来ているゆる枠（タグの絞込みは効く）
+function yuruRemain() { var t = today(); return Math.max(0, yuruDaily() - ((S.log[t] || 0) - (S.logN[t] || 0))); }   // 今日、あと何枚ゆる枠を提案できるか
+function daysLate(i) {   // 期限が切れてからの日数（期限の前・当日は0）
+  var d = i.due.slice(0, 10), t = today();
+  return d >= t ? 0 : Math.round((new Date(t + 'T00:00:00') - new Date(d + 'T00:00:00')) / 86400000);
+}
+var _sm = null;   // おすすめ順の点数（並べ替えの間だけ使う）
+function smartOf(i) { return _sm && _sm[i.id] !== undefined ? _sm[i.id] : smartScore(i); }
+function smartScore(i) { return daysLate(i) + (i.hist.length ? weakN(i) / i.hist.length : 0) * 7; }   // おすすめ順の点数: 期限が切れてからの日数 ＋ 苦手さ（×△の割合 × 7日分）
+function tieCmp(a, b) { return byDue(a, b) || (a.created - b.created) || (a.id < b.id ? -1 : a.id > b.id ? 1 : 0); }   // 同点のときの順番（毎回同じになるように）
+function sortDef(k) { return SORTS.filter(function (s) { return s[0] === k; })[0] || SORTS[0]; }
+function sortFn(k, dir) { var f = sortDef(k)[2], r = dir === 1 ? -1 : 1; return function (a, b) { return r * f(a, b) || tieCmp(a, b); }; }
+function sortRow(id, opts, cur, btn) {   // 並び替えの行（絞込みの下）。向きのボタンがあるタブ（学習中・予定）は、メニューを短くして、同じ行にきっちり収める。復習は、メニューが横いっぱい
+  var o = opts.map(function (x) { return '<option value="' + x[0] + '"' + (cur === x[0] ? ' selected' : '') + '>' + x[1] + '</option>'; }).join('');
+  if (!btn) return '<div style="margin-bottom:6px"><select id="' + id + '" aria-label="並び替え" style="display:block;width:100%;margin:0;height:42px;box-sizing:border-box;line-height:1.2">' + o + '</select></div>';
+  return '<div style="display:flex;gap:6px;align-items:stretch;margin-bottom:6px"><select id="' + id + '" aria-label="並び替え" style="flex:1;min-width:0;width:auto;margin:0;height:42px;box-sizing:border-box;line-height:1.2">' + o + '</select>' + btn + '</div>';
+}
+function shuffleBtn() {   // ランダム順のときだけ出す「シャッフル」ボタン（残りのカードを、もう一度ランダムに並べ直す）。残りが1枚以下なら押せない
+  var off = ui.queue.length < 2;
+  return '<button ' + (off ? 'disabled' : 'data-act="reshuffle"') + ' class="ghost" aria-label="残りのカードをシャッフルし直す" style="flex:none;width:116px;white-space:nowrap;margin:0;padding:0 8px;height:42px;box-sizing:border-box;line-height:1.2">シャッフル 🔀</button>';
+}
+function dirBtn(act, def, dir) {   // 向きのボタン。幅は固定なので、基準を変えてもメニューの幅は変わらない。向きが1つだけの基準（タグ）は、押せない表示にして、行の形をそろえる
+  var one = def[3].length < 2;
+  return '<button ' + (one ? 'disabled' : 'data-act="' + act + '"') + ' class="ghost" aria-label="並びの向きを逆にする" style="flex:none;width:116px;white-space:nowrap;margin:0;padding:0 8px;height:42px;box-sizing:border-box;line-height:1.2">' + def[3][one ? 0 : dir] + (one ? '' : ' ⇅') + '</button>';
+}
+function byDue(a, b) { return a.due < b.due ? -1 : a.due > b.due ? 1 : 0; }
+function buildQueue() {
+  dayReset();
+  var now = nowKey();
+  var list = S.items.filter(function (i) { return i.due <= now && (tagsMatch(i, F.r) || ui.yuruIds.indexOf(i.id) >= 0); });
+  if (S.rsort === 'smart') { _sm = {}; list.forEach(function (i) { _sm[i.id] = smartScore(i); }); }
+  ui.queue = list.sort(reviewCmp).map(function (i) { return i.id; });
+  _sm = null;
+  if (S.rsort === 'rand') shuffle(ui.queue);   // ランダム順: 復習タブを開くたびに並べ直す
+  if (ui.yuruIds.length) {   // 提案したゆる枠は、期限切れが長いものを先に（その中は、期限が古い順）
+    var inY = function (id) { return ui.yuruIds.indexOf(id) >= 0; }, oldY = function (id) { var it = byId(id); return !!it && yuruOld(it); };
+    ui.queue = ui.queue.filter(function (id) { return !inY(id); })
+      .concat(ui.queue.filter(function (id) { return inY(id) && oldY(id); }).sort(function (a, b) { return byDue(byId(a), byId(b)); }))
+      .concat(ui.queue.filter(function (id) { return inY(id) && !oldY(id); }));
+  }
+  ui.sel = {}; ui.pick = {}; ui.shown = {};
+}
+// 期限になったカードを、開いたままでも復習に足す（3時間後の設定用）
+function refreshQueue() {
+  if (dayReset()) { buildQueue(); return true; }
+  var now = nowKey(), changed = false;
+  S.items.forEach(function (i) {
+    if (i.due <= now && (tagsMatch(i, F.r) || ui.yuruIds.indexOf(i.id) >= 0) && ui.queue.indexOf(i.id) < 0) { ui.queue.push(i.id); changed = true; }
+  });
+  return changed;
+}
+function reviewCmp(a, b) {   // 復習タブの並び順
+  var c = 0;
+  if (S.rsort === 'tag') c = (a.tags[0] || '~').localeCompare(b.tags[0] || '~');
+  else if (S.rsort === 'weak') c = weakN(b) - weakN(a) || cntR(b, 0) - cntR(a, 0);   // ×△が多い順（同数なら×が多い順）
+  else if (S.rsort === 'smart') c = smartOf(b) - smartOf(a);   // 遅れが大きく、苦手なカードを先に
+  return c || tieCmp(a, b);
+}
+function rate(id, r) {
+  markNormalDue();
+  var it = byId(id), t = today();
+  if (!it) return;
+  if (ui.pick[id]) it.iv = ui.pick[id];
+  it.n++;
+  var rec = { d: t, r: r, iv: it.iv }, mm = String((ui.rmemo || {})[id] || '').trim().slice(0, 200);   // 今回のメモを、記録に入れる
+  if (mm) rec.m = mm;
+  if (ui.rmemo) delete ui.rmemo[id];
+  it.hist.push(rec);
+  it.due = dueAfter(it.iv);
+  ui.queue = ui.queue.filter(function (x) { return x !== id; });
+  S.log[t] = (S.log[t] || 0) + 1;
+  if (!it.yuru) S.logN[t] = (S.logN[t] || 0) + 1;
+  if (checkStreak()) ui.sgo = true;   // 更新したら、描画のときにアニメを始める
+  save();
+}
+function addCard() {   // true=追加した / false=追加できない / 'wait'=画像を保存してから追加する
+  var f = $('f').value.trim();
+  if (!f || ui.busy) return false;
+  var id = Date.now().toString(36) + Math.random().toString(36).slice(2, 6), pend = ui.pimg.add, ops = imgOps(pend, null);
+  var card = {
+    id: id, front: f, back: $('b').value.trim(), tags: ui.addTag.slice(), yuru: !!ui.addYuru, hasF: !!pend.f, hasB: !!pend.b,
+    iv: 1, n: 0, hist: [], created: Date.now(), due: today()
+  };
+  var finish = function () { S.items.push(card); save(); buildQueue(); resetPimg('add'); ui.df = ''; ui.db = ''; ui.addYuru = false; };
+  if (!ops.length) { finish(); return true; }
+  ui.busy = true;
+  putImgs(id, ops).then(function () { ui.busy = false; finish(); render(); }).catch(function () { imgFail(ops.map(function (o) { return id + ':' + o.face; })); });
+  return 'wait';
+}
+function saveEdit() {   // true=保存した / false=保存できない / 'wait'=画像を保存してから保存する
+  var it = byId(ui.openId), f = $('ef').value.trim();
+  if (!f || ui.busy) return false;
+  var back = $('eb').value.trim(), tags = ui.editTag.slice(), v = parseInt($('ei').value, 10), ed = ui.pimg.edit, ops = imgOps(ed, it);
+  var commit = function () {
+    it.front = f; it.back = back; it.tags = tags; it.yuru = !!ui.editYuru; ui.def = null;
+    if (v >= 1) {
+      if (v !== it.iv && it.n > 0) it.due = addDays(it.hist.length ? it.hist[it.hist.length - 1].d : today(), v);
+      it.iv = v;
+    }
+    ['f', 'b'].forEach(function (face) { if (ed[face] !== undefined) it['has' + face.toUpperCase()] = !!ed[face]; });
+    save(); ui.openId = null; resetPimg('edit');
+    if (ui.from) { ui.tab = ui.from; ui.from = ''; }
+  };
+  if (!ops.length) { commit(); return true; }
+  ui.busy = true;
+  putImgs(it.id, ops).then(function () { ui.busy = false; commit(); render(); }).catch(function () { imgFail([]); });
+  return 'wait';
+}
+function deleteCard() {
+  var id = ui.delId;
+  S.items = S.items.filter(function (i) { return i.id !== id; });
+  if (ui.openId === id) { ui.openId = null; resetPimg('edit'); if (ui.from) { ui.tab = ui.from; ui.from = ''; } }   // 編集画面から消したときは、開いていたタブに戻る
+  ui.delId = null; save(); buildQueue();
+  if (IMG.ok) { revokeUrl(id + ':f'); revokeUrl(id + ':b'); imgDel([id + ':f', id + ':b']).catch(noop); }   // 画像も一緒に消す
+}
+function scolor(key) { return SCOLORS.filter(function (c) { return c.key === key; })[0]; }
+function drawColor() {   // 出る確率（w）の重みで抽選
+  var r = Math.random() * SCOLORS.reduce(function (a, c) { return a + c.w; }, 0), k;
+  for (k = 0; k < SCOLORS.length; k++) { r -= SCOLORS[k].w; if (r < 0) return SCOLORS[k].key; }
+  return SCOLORS[0].key;
+}
+function legacyStreak() {   // 以前の記録（日ごとの復習数）から、いまの連続日数を数え直す
+  var d = today(), c = 0, last;
+  if (!S.log[d]) d = addDays(d, -1);
+  last = d;
+  while (S.log[d]) { c++; d = addDays(d, -1); }
+  return { count: c, last: c ? last : '', color: drawColor() };
+}
+function streakNow() {   // 表示する連続日数（昨日か今日に更新していなければ途切れている）
+  var t = today();
+  return S.streak.last === t || S.streak.last === addDays(t, -1) ? S.streak.count : 0;
+}
+function doneToday() {   // 今日やったことになるか（通常を1枚以上。通常の期限が1枚もなかった日は、ゆる枠でもOK）
+  var t = today();
+  return (S.logN[t] || 0) > 0 || ((S.log[t] || 0) > 0 && S.ndDay !== t);
+}
+function markNormalDue() {   // 今日、通常カードの期限が来ていたことを覚えておく
+  var t = today();
+  if (S.ndDay !== t && hasNormalDue()) S.ndDay = t;
+}
+function checkStreak() {   // 今日の復習を消化しきった「1回目」だけ、連続日数を+1して、その日の色を抽選する
+  var t = today(), st = S.streak;
+  if (st.last === t) return false;
+  if (!doneToday()) return false;   // 通常カードを1枚以上やった日。通常の期限が1枚もなかった日は、ゆる枠を1枚やれば更新
+  if (hasNormalDue()) return false;   // 通常カードだけで判定（ゆる枠は数えない）
+  st.count = st.last === addDays(t, -1) ? st.count + 1 : 1;
+  st.last = t;
+  st.color = drawColor();
+  var prev = S.best || 0;   // 最長連続日数の記録
+  S.best = Math.max(prev, st.count);
+  ui.sbest = st.count >= 2 && st.count > prev;
+  return true;
+}
+function dueDay(i) { var d = i.due.slice(0, 10), t = today(); return d < t ? t : d; }   // 期限切れは「今日」に数える
+function shiftDue(it, n) {   // n日ずらす（時刻つきなら時刻は保つ。過去には戻さない）
+  var d = it.due.slice(0, 10), t = today(), suf = it.due.length > 10 ? it.due.slice(10) : '';
+  var nd = addDays(n > 0 && d < t ? t : d, n);
+  it.due = (nd < t ? t : nd) + suf;
+}
+
+/* ===== タグと絞り込み ===== */
+function fcur() { return F[{ today: 'r', list: 'l', sched: 's' }[ui.tab] || 'l']; }   // いまのタブの条件
+function fname(g) { return g === '__none' ? 'タグなし' : g; }
+function tagsMatch(i, f, noKind) {   // 種類（通常／ゆる枠／すべて）と、タグ（すべて含む(and) / どれかを含む(or)）
+  if (!noKind && f.kind === 'normal' && i.yuru) return false;
+  if (!noKind && f.kind === 'yuru' && !i.yuru) return false;
+  if (!f.tags.length) return true;
+  var test = function (t) { return t === '__none' ? !i.tags.length : i.tags.indexOf(t) >= 0; };
+  return f.mode === 'or' ? f.tags.some(test) : f.tags.every(test);
+}
+function makeTag(name) {
+  name = name.trim();
+  if (name && S.tags.indexOf(name) < 0) { S.tags.push(name); save(); }
+  return name;
+}
+function removeTag() {
+  var g = ui.delTag;
+  S.tags = S.tags.filter(function (x) { return x !== g; });
+  S.items.forEach(function (i) { i.tags = i.tags.filter(function (x) { return x !== g; }); });
+  ui.addTag = ui.addTag.filter(function (x) { return x !== g; });
+  ui.editTag = ui.editTag.filter(function (x) { return x !== g; });
+  F.r.tags = F.r.tags.filter(function (x) { return x !== g; });
+  F.l.tags = F.l.tags.filter(function (x) { return x !== g; });
+  F.s.tags = F.s.tags.filter(function (x) { return x !== g; });
+  ui.delTag = null; save(); buildQueue();
+}
+
+/* ===== ガチャ（処理） ===== */
+function gachaState() {
+  var t = today(), d = S.lastDraw;
+  return {
+    due: normalDueItems().length,   // 通常カードだけで判定（ゆる枠は数えない）
+    done: doneToday(),
+    todays: d && d.d === t ? d : null,
+    color: S.streak.last === t ? scolor(S.streak.color) : null   // 今日の色（連続日数を更新したときに決まる）
+  };
+}
+var BONUS_MAX = 30;   // 連続ボーナスの上限（%）
+function streakBonus() { return Math.min(BONUS_MAX, S.streak.count); }   // 連続1日ごとに あたり率+1%（最大+30%）
+function gRate(c) { return Math.min(100, c.rate + streakBonus()); }
+function prizeWeight(n) { var w = Math.round(+(S.pweights || {})[n]); return w >= 1 && w <= 5 ? w : 1; }   // 出やすさ ×1〜×5（初期値は ×1）
+function pickWeighted() {   // 出やすさの重みで、あたりの内容を1つ決める
+  var tot = 0, r, k;
+  S.prizes.forEach(function (n) { tot += prizeWeight(n); });
+  r = Math.random() * tot;
+  for (k = 0; k < S.prizes.length; k++) { r -= prizeWeight(S.prizes[k]); if (r < 0) return S.prizes[k]; }
+  return S.prizes[0];
+}
+function setPrizeWeight(i, w) {
+  var n = S.prizes[i];
+  if (n == null) return;
+  if (w >= 2 && w <= 5) S.pweights[n] = Math.round(w); else delete S.pweights[n];
+  save();
+}
+function drawGacha() {
+  var st = gachaState();
+  if (st.todays || st.due > 0 || !st.done || !st.color || !S.prizes.length) return false;
+  var rate = gRate(st.color);
+  S.lastDraw = { d: today(), hit: Math.random() * 100 < rate, prize: null };   // 引いた結果は先に保存（引き直し防止）
+  if (S.lastDraw.hit && S.prizeRandom) {   // ランダムモード: 登録した中から、出やすさに応じて1つ決める
+    S.lastDraw.prize = pickWeighted();
+  }
+  save();
+  return true;
+}
+function pickPrize(i) {
+  var g = gachaState().todays;
+  if (g && g.hit && g.prize == null && S.prizes[i] != null) {
+    g.prize = S.prizes[i];
+    save();
+  }
+}
+function addPrize() {
+  var n = $('np').value.trim();
+  if (!n || S.prizes.indexOf(n) >= 0) return false;
+  S.prizes.push(n); save();
+  return true;
+}
+
+/* ===== 画面の部品 ===== */
+function reduceMotion() { return !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); }
+function rollDigit() { return String(Math.floor(Math.random() * 10)); }   // めくっている途中の数字
+function rollColor() {   // めくっている間は、色もランダムに変わる（数字が止まったときに、本当の色に決まる）
+  var pool = SCOLORS.filter(function (c) { return c.key !== ui.srcol && c.key !== 'rainbow'; });   // めくっている間は、虹は出さない（決まった瞬間のお楽しみ）
+  return pool[Math.floor(Math.random() * pool.length)].key;
+}
+function streakStat() {   // ふだんは、今日やった数と同じ見た目。演出が終わったあと、GLOW_SEC 秒だけ色つきで光る
+  var c = scolor(S.streak.color);
+  var age = ui.sstart ? (Date.now() - ui.sstart) / 1000 : GLOW_SEC, lit = !ui.sanim && age < GLOW_SEC;
+  var ld = '--ld:-' + age.toFixed(2) + 's';   // 描き直しても、光り方が最初からやり直しにならない
+  var rb = c.key === 'rainbow';   // 虹の日は、色をCSS側で変え続ける
+  var style = lit ? ' style="' + (rb ? '' : '--sc:' + (c.key === 'white' ? 'var(--tx)' : c.main) + ';--sg:' + c.glow + ';') + ld + '"' : '';
+  return '<div class="stat' + (lit ? ' lit' : '') + (lit && rb ? ' rb' : '') + '"' + style + '><b' + (lit ? ' style="' + ld + '"' : '') + '><em id="streak">' + streakNow() + '</em></b><span>連続日数</span></div>';
+}
+function viewStreakOverlay() {   // 画面の中央に出す、大きな連続日数（スロットの窓）
+  var roll = ui.sanim === 'roll', c = scolor(roll && ui.srcol ? ui.srcol : S.streak.color), fin = String(streakNow()).split('');
+  var cells = ui.sdig.map(function (d, i) {
+    var stopped = !roll || i < ui.sstop;
+    return '<span class="reel' + (stopped ? '' : ' rolling') + '">' + (stopped ? fin[i] : d) + '</span>';
+  }).join('');
+  return '<div class="sov' + (ui.sin ? ' in' : '') + (ui.sanim === 'out' ? ' out' : '') + '" data-act="sovx">'
+    + '<div class="sov-panel' + (ui.sanim === 'don' ? ' don' : '') + (c.key === 'rainbow' ? ' rb' : '') + '" id="sovpanel" style="--sc:' + (c.key === 'white' ? 'var(--tx)' : c.main) + ';--sg:' + c.glow + ';--dx:' + ui.sdx + 'px;--dy:' + ui.sdy + 'px">'
+    + '<div class="sov-label">連続日数</div><div class="sov-num' + (c.key === 'rainbow' ? ' rb' : '') + '" id="sovnum">' + cells + '</div><div class="sov-unit">日</div>' + (ui.sbest ? '<div class="sov-unit" style="margin-top:10px;font-size:13px;letter-spacing:.08em">🏆 最長記録を更新！</div>' : '') + '</div></div>';
+}
+var streakTimer = null, streakGen = 0;
+function later(gen, ms, fn) { setTimeout(function () { if (gen === streakGen) fn(); }, ms); }   // 途中で閉じられたら、続きはやらない
+function beginStreakAnim() {   // 更新の演出を始める（描き直すとき、画面の中央にスロットの窓が出る）
+  var n = String(streakNow()).length, i;
+  ui.sanim = 'roll'; ui.sstop = 0; ui.sdig = []; ui.sstart = 0; ui.sdx = 0; ui.sdy = 0; ui.sin = true; ui.srcol = rollColor();
+  for (i = 0; i < n; i++) ui.sdig.push(rollDigit());
+}
+function endStreakAnim() {   // 演出を終える（タップで早く閉じたときも）。ここから、連続日数の枠が GLOW_SEC 秒だけ光る
+  streakGen++; clearInterval(streakTimer);
+  if (!ui.sanim) return;
+  ui.sbest = false;
+  ui.sanim = false; ui.sstart = Date.now(); ui.sdx = 0; ui.sdy = 0;
+  setTimeout(render, GLOW_SEC * 1000 + 100);   // 光り終わったら、ふつうの表示に描き直す
+}
+function startStreakAnim() {   // カチャカチャ（左の桁から順に止まる）→ ドン！（色も決まる）→ 少し見せる → 小さい連続日数の場所へ吸い込まれる。音はなし
+  var gen = ++streakGen, n = ui.sdig.length, ticks = 0, last = 9 + 4 * (n - 1);
+  clearInterval(streakTimer);
+  streakTimer = setInterval(function () {
+    if (gen !== streakGen) return;
+    ticks++;
+    var fin = String(streakNow()).split(''), box = $('sovnum'), cells = box && box.children, i, cell;
+    for (i = 0; i < n; i++) {
+      cell = cells && cells[i];
+      if (ticks >= 9 + 4 * i) {
+        if (ui.sstop <= i) { ui.sstop = i + 1; ui.sdig[i] = fin[i]; if (cell) { cell.textContent = fin[i]; cell.className = 'reel stop'; } }
+      } else {
+        ui.sdig[i] = rollDigit(); if (cell) cell.textContent = ui.sdig[i];
+      }
+    }
+    if (ticks < last) {
+      if (ticks % 2 === 0) {   // 色は、数字よりゆっくり替える
+        var panel = $('sovpanel'), rc;
+        ui.srcol = rollColor(); rc = scolor(ui.srcol);
+        if (panel) { panel.style.setProperty('--sc', rc.key === 'white' ? 'var(--tx)' : rc.main); panel.style.setProperty('--sg', rc.glow); }
+      }
+      return;
+    }
+    clearInterval(streakTimer);
+    ui.sanim = 'don'; render();   // 数字が決まる（色も、本当の色に決まる）
+    later(gen, Math.max(1000, 3800 - last * 130 - 450), function () {   // 全体で約3.8秒になるよう、止まって見せる間を調整
+      var el = $('streak'), pn = $('sovpanel'), a, b;
+      if (el && pn && el.getBoundingClientRect && pn.getBoundingClientRect) {   // 吸い込まれる先（小さい連続日数の位置）
+        a = el.getBoundingClientRect(); b = pn.getBoundingClientRect();
+        ui.sdx = Math.round(a.left + a.width / 2 - (b.left + b.width / 2)); ui.sdy = Math.round(a.top + a.height / 2 - (b.top + b.height / 2));
+      }
+      ui.sanim = 'out'; render();
+      later(gen, 450, function () { endStreakAnim(); render(); });
+    });
+  }, 130);
+}
+function imgTag(it, face) {   // 画像の入れ物（中身は、描画のあとで読み込む。タップで拡大）
+  return IMG.ok && it['has' + face.toUpperCase()] ? '<img class="cimg" data-act="zoom" data-k="' + it.id + ':' + face + '" alt="">' : '';
+}
+function imgSlot(scope, face, label) {
+  var st = ui.pimg[scope][face], card = scope === 'edit' ? byId(ui.openId) : null;
+  var saved = st === undefined && card && card['has' + face.toUpperCase()];
+  if (!st && !saved) return '<label class="imgbtn">📷 ' + label + '<input type="file" accept="image/*" data-pimg="' + scope + ':' + face + '" style="display:none"></label>';
+  return '<span style="display:inline-flex;align-items:center;gap:6px"><span class="note" style="margin:0">' + (face === 'f' ? '問題' : '答え') + '</span>'
+    + '<img class="cimg" style="max-height:90px;margin:0" data-act="zoom" alt="" ' + (st ? 'src="' + st.url + '" data-u="' + st.url + '"' : 'data-k="' + card.id + ':' + face + '"') + '>'
+    + '<button class="ghost" data-act="rmimg" data-v="' + scope + ':' + face + '" style="width:auto;padding:3px 10px;font-size:12px">削除</button></span>';
+}
+function imgRow(scope) {
+  if (!IMG.ok) return '<p class="note">この環境では画像を使えません（プライベートモードなど）。</p>';
+  return '<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:8px">' + imgSlot(scope, 'f', '問題に画像') + imgSlot(scope, 'b', '答えに画像') + '</div>';
+}
+function mb(bytes) { return (bytes / 1048576).toFixed(1); }
+function imageCard() {
+  var st = ui.imgStat, h = '<div class="card"><b style="font-size:14px">画像</b><p class="note">画像は、この端末の中（IndexedDB）にだけ保存されます。「書き出し」には含まれないので、機種変更では引き継がれません。画像は長辺' + IMG_MAX_PX + 'pxに縮めて保存します。</p>';
+  if (!IMG.ok) return h + '<p class="note">この環境では画像を使えません（プライベートモードなど）。</p></div>';
+  h += '<p class="note">' + (st ? '画像 ' + st.count + '枚 ・ 約' + mb(st.bytes) + 'MB' + (st.orphans ? '（使われていない画像 ' + st.orphans + '枚）' : '') : '計算中…') + '</p>'
+    + '<button class="ghost" data-act="imgclean"' + (st && st.orphans ? '' : ' disabled') + '>使われていない画像を整理</button>'
+    + (ui.imsg ? '<p class="note" style="margin:10px 0 0;color:var(--tx)">' + esc(ui.imsg) + '</p>' : '');
+  return h + '</div>';
+}
+function viewZoom(z) {
+  return '<div class="modal" data-act="zoomx"><div style="max-width:560px;width:100%;text-align:center"><img class="zimg" alt="" ' + (z.u ? 'src="' + z.u + '"' : 'data-k="' + esc(z.k) + '"') + '><button class="ghost" data-act="zoomx" style="width:auto;padding:6px 24px">閉じる</button></div></div>';
+}
+function stat(v, label) { return '<div class="stat"><b>' + v + '</b><span>' + label + '</span></div>'; }
+function tagHtml(it) { return (it.yuru ? '<span class="tag">ゆる枠</span>' : '') + it.tags.map(function (g) { return '<span class="tag">' + esc(g) + '</span>'; }).join(''); }
+function histHtml(it) { return it.hist.length ? '<p class="meta" style="margin:10px 0 0">手応えの記録: ' + symStr(it, 12) + '</p>' : ''; }
+function filterBox(scope, hit, total) {
+  var f = F[scope], h = '<div class="card" style="padding:8px 12px"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px">'
+    + '<span style="display:flex;gap:6px"><button class="ghost" data-act="fopen" style="width:auto;padding:4px 10px;font-size:13px">🏷 絞込み ' + (ui.fopen ? '▲' : '▼') + '</button><button class="ghost" data-act="fclear" style="width:auto;padding:4px 10px;font-size:13px">全て表示</button></span>'
+    + '<span style="font-size:13px;color:' + (hit ? 'var(--sub)' : 'var(--r0)') + '">' + hit + ' / ' + total + '件</span></div>';
+  if (!ui.fopen) {
+    var parts = [];
+    if (f.kind !== KDEF[scope]) parts.push({ normal: '通常のみ', yuru: 'ゆる枠のみ', all: '通常＋ゆる枠' }[f.kind]);
+    if (f.tags.length) parts.push(f.tags.map(fname).join(f.mode === 'and' ? ' ＋ ' : ' / ') + '（' + (f.mode === 'and' ? 'すべて含む' : 'どれかを含む') + '）');
+    if (parts.length) h += '<p class="note" style="margin:4px 0 0">条件: ' + esc(parts.join(' ・ ')) + '</p>';
+    return h + '</div>';
+  }
+  h += '<div style="margin-top:8px"><span class="seg">' + [['normal', '通常'], ['yuru', 'ゆる枠'], ['all', 'すべて']].map(function (k) { return '<button data-act="fkind" data-v="' + k[0] + '" class="' + (f.kind === k[0] ? 'on' : '') + '">' + k[1] + '</button>'; }).join('') + '</span></div>';
+  h += '<div class="pk" style="margin-top:8px">';
+  S.tags.concat(['__none']).forEach(function (g) { h += '<button data-act="ftag" data-v="' + esc(g) + '" class="' + (f.tags.indexOf(g) >= 0 ? 'on' : '') + '">' + esc(fname(g)) + '</button>'; });
+  return h + '</div><div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap"><span class="seg">'
+    + '<button data-act="fmode" data-v="and" class="' + (f.mode === 'and' ? 'on' : '') + '">すべて含む</button><button data-act="fmode" data-v="or" class="' + (f.mode === 'or' ? 'on' : '') + '">どれかを含む</button></span>'
+    + '<button class="ghost" data-act="freset" style="width:auto;padding:3px 10px;font-size:12px">クリア</button></div>'
+    + '</div>';
+}
+function kindPicker(y, act) {   // 通常 / ゆる枠
+  return '<p class="note" style="margin:0 0 6px">種類（ゆる枠は、通常の復習が終わってから提案されます）</p><div style="margin-bottom:12px"><span class="seg"><button data-act="' + act + '" data-v="0" class="' + (y ? '' : 'on') + '">通常</button><button data-act="' + act + '" data-v="1" class="' + (y ? 'on' : '') + '">ゆる枠</button></span></div>';
+}
+function tagPicker(sel, act) {
+  var h = '<p class="note" style="margin:0 0 6px">タグ（複数選べます・もう一度タップで外す）</p><div class="pk">';
+  if (!S.tags.length) h += '<span class="note" style="margin:0">タグがまだありません。下で作れます。</span>';
+  S.tags.forEach(function (g) { h += '<button data-act="' + act + '" data-v="' + esc(g) + '" class="' + (sel.indexOf(g) >= 0 ? 'on' : '') + '">' + esc(g) + '</button>'; });
+  return h + '</div><div style="display:flex;gap:6px"><input id="nt" placeholder="新しいタグ名" style="margin-bottom:12px"><button data-act="mktag" class="ghost" style="width:auto;white-space:nowrap;margin-bottom:12px">作る</button></div>';
+}
+function pickHead(n) {
+  var d = new Date(today() + 'T00:00:00'), p = function (x) { return String(x).padStart(2, '0'); }, when;
+  if (n < 1) { d = new Date(Date.now() + n * 86400000); when = p(d.getHours()) + ':' + p(d.getMinutes()) + '頃'; }
+  else { d.setDate(d.getDate() + n); when = (d.getMonth() + 1) + '/' + d.getDate() + '（' + '日月火水木金土'[d.getDay()] + '）'; }
+  return '<b>' + ivLabel(n) + '</b><span>' + when + '</span>';
+}
+// 手応えごとの「おすすめ」の日数。スライダーは動かさず、目盛りに★をつけるだけ（日数は自分で決める）
+var REC_FIRST = [1, 3, 7];     // 初期値: 前回の間隔が1日以下（初回など）のときの日数（△○◎）。×は、いつも1日
+var REC_MUL = [0.5, 2, 3];     // 初期値: それ以外のときに、前回の間隔にかける倍率（△○◎）
+function recFix(r) {   // 設定（S.rec）を、範囲内の値に整える。おかしければ初期値
+  var d = { first: REC_FIRST.slice(), mul: REC_MUL.slice() };
+  if (!r || typeof r !== 'object') return d;
+  function ok(a, lo, hi) { return Array.isArray(a) && a.length === 3 && a.every(function (x) { return typeof x === 'number' && x >= lo && x <= hi; }); }
+  return { first: ok(r.first, 1, 21) ? r.first.map(Math.round) : d.first,
+    mul: ok(r.mul, 0.1, 10) ? r.mul.map(function (x) { return Math.round(x * 10) / 10; }) : d.mul };
+}
+function recDays(iv, r) {
+  if (r == null) return null;
+  if (r === 0) return 1;
+  var c = S.rec, raw = iv <= 1 ? c.first[r - 1] : iv * c.mul[r - 1], best = OPTS[0];
+  OPTS.forEach(function (o) { if (Math.abs(o - raw) <= Math.abs(best - raw)) best = o; });   // 近い目盛りへ（同じ近さなら長いほう）
+  return best;
+}
+function ivPick(sel, id, rec) {   // スライダー（時間: 3〜12時間を1時間刻み ／ 日: 1〜21日）＋目盛り。目盛りはタップでも選べる
+  var hours = sel < 1, lo, hi, cur, marks = [];
+  if (hours) { lo = 3; hi = 12; cur = Math.round(sel * 24); for (var h = lo; h <= hi; h++) marks.push([h / 24, h]); }
+  else { lo = 1; hi = 21; cur = sel; OPTS.forEach(function (o) { marks.push([o, o]); }); }
+  var ticks = marks.map(function (m) {
+    return '<button data-act="pick" data-v="' + id + '" data-d="' + m[0] + '" class="tk' + (m[1] === cur ? ' on' : '') + (rec && !hours && rec.d === m[1] ? ' rec' : '') + '" style="left:calc(11px + (100% - 22px) * ' + ((m[1] - lo) / (hi - lo)) + ')">' + m[1] + '</button>';
+  }).join('');
+  var seg = '<span class="seg"><button data-act="unit" data-v="' + id + '" data-u="h" class="' + (hours ? 'on' : '') + '">時間</button><button data-act="unit" data-v="' + id + '" data-u="d" class="' + (hours ? '' : 'on') + '">日</button></span>';
+  return '<div class="iv"><div class="ivh"><span class="ivt">' + pickHead(sel) + '</span>' + seg + '</div>'
+    + '<input type="range" class="rg" data-slide="' + id + '" data-u="' + (hours ? 'h' : 'd') + '" min="' + lo + '" max="' + hi + '" step="1" value="' + cur + '"><div class="tks' + (rec ? ' hasr' : '') + '">' + ticks + '</div>'
+    + (rec ? '<div class="recn">' + (rec.d == null ? '手応えを選ぶと、★でおすすめを示します' : hours ? '★ おすすめは「日」の目盛りに出ます' : '★ おすすめ：' + ivLabel(rec.d) + '（' + rec.sym + '）') + '</div>' : '') + '</div>';
+}
+function rateLabel(id) {
+  var sel = ui.sel[id];
+  return sel == null ? '手応えを選んでください' : '決定（' + SYM[sel] + ' ・ ' + ivLabel(ui.pick[id]) + '）';
+}
+function dayLabel(d) { return '日月火水木金土'[new Date(d + 'T00:00:00').getDay()]; }
+function colorLabel(c) { return '<span class="cdot" style="--sc:' + c.main + ';--sg:' + c.glow + (c.key === 'rainbow' ? ';background:conic-gradient(#ff5f6d,#ffc371,#5ee6a8,#62d8ff,#b794ff,#ff6bd6,#ff5f6d)' : '') + '"></span>今日の色：' + c.name + ' → あたり' + gRate(c) + '%' + (streakBonus() && c.rate < 100 ? '（色' + c.rate + '% ＋ 連続ボーナス' + streakBonus() + '%）' : ''); }
+function shine(svg, c) { return c ? '<div class="shine' + (c.key === 'rainbow' ? ' rb' : '') + '" style="--lc:' + c.rgb + '">' + svg + '</div>' : svg; }   // 光るのは、今日の色が決まっていて、まだ引いていないとき（回している間も光る）
+function machineSvg(cls) {
+  var balls = [[72, 62, '--r0'], [104, 46, '--r3'], [128, 74, '--r1'], [86, 96, '--r2'], [114, 104, '--r0'], [68, 92, '--r3'], [100, 74, '--r1']];
+  var s = '<svg class="gm ' + cls + '" viewBox="0 0 200 240" aria-hidden="true">'
+    + '<circle cx="100" cy="82" r="64" style="fill:var(--bd);fill-opacity:.55;stroke:var(--sub);stroke-width:3"/>';
+  balls.forEach(function (b) {
+    s += '<circle cx="' + b[0] + '" cy="' + b[1] + '" r="15" style="fill:var(' + b[2] + ')"/><path d="M' + (b[0] - 15) + ' ' + b[1] + 'h30" style="stroke:#fff;stroke-width:2;opacity:.8"/>';
+  });
+  return s + '<rect x="38" y="138" width="124" height="86" rx="16" style="fill:var(--ac)"/>'
+    + '<rect x="72" y="186" width="56" height="28" rx="8" style="fill:var(--bg)"/>'
+    + '<g class="' + (cls ? 'spin' : '') + '"><circle cx="100" cy="162" r="17" style="fill:var(--card)"/><rect x="95" y="147" width="10" height="30" rx="5" style="fill:var(--sub)"/></g></svg>';
+}
+function themeCard() {   // 丸いスウォッチ。「自動」は右上、残りの12色は6×2。丸は、背景色と強調色の2色
+  var cur = THEMES.filter(function (t) { return t[0] === S.theme; })[0] || THEMES[0];
+  function sw(t) {
+    var on = S.theme === t[0];
+    return '<button data-act="theme" data-v="' + t[0] + '" aria-label="' + t[1] + '" aria-pressed="' + on + '" class="ghost" style="padding:0;border:0;background:none;font-size:11px;line-height:1.3;color:' + (on ? 'var(--tx)' : 'var(--sub)') + ';' + (on ? 'font-weight:700;' : '') + '">'
+      + '<span style="display:block;width:36px;height:36px;border-radius:50%;margin:0 auto 3px;box-sizing:border-box;border:' + (on ? '3px solid var(--ac)' : '1px solid var(--bd)') + ';background:linear-gradient(135deg,' + t[2] + ' 50%,' + t[3] + ' 50%)"></span>' + t[1] + '</button>';
+  }
+  var h = '<div class="card"><div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px"><div style="flex:1;min-width:0"><b style="font-size:14px">画面の色</b>'
+    + '<p class="note">好きな色合いを選べます。「自動」は、端末の白・黒の設定に合わせます。</p><p style="font-size:13px;margin:0 0 10px">いまの色：<b>' + cur[1] + '</b></p></div>'
+    + '<div style="width:52px;flex:none">' + sw(THEMES[0]) + '</div></div>'
+    + '<div style="display:grid;grid-template-columns:repeat(6,1fr);gap:10px 4px">';
+  THEMES.slice(1).forEach(function (t) { h += sw(t); });
+  return h + '</div></div>';
+}
+function tagCard() {
+  var h = '<div class="card"><b style="font-size:14px">タグの管理</b><p class="note">ここで作ったタグは、カードの追加・編集で選んで使い回せます。</p>';
+  if (!S.tags.length) h += '<p class="note">まだタグがありません</p>';
+  S.tags.forEach(function (g) {
+    var n = S.items.filter(function (i) { return i.tags.indexOf(g) >= 0; }).length;
+    h += '<div class="row"><span>' + esc(g) + ' <small style="display:inline">（' + n + '枚）</small></span><button class="x" data-act="deltag" data-v="' + esc(g) + '">削除</button></div>';
+  });
+  return h + '<div style="display:flex;gap:6px;margin-top:12px"><input id="nt" placeholder="新しいタグ名" style="margin-bottom:0"><button data-act="mktag" class="ghost" style="width:auto;white-space:nowrap">作る</button></div></div>';
+}
+function rateNote() {   // あたり確率の説明（色の設定から自動で作る）
+  var n = SCOLORS.filter(function (c) { return c.rate < 100; }).map(function (c) { return c.rate; }), rb = SCOLORS.filter(function (c) { return c.rate >= 100; })[0];
+  return 'あたり確率: その日の色で' + Math.min.apply(null, n) + '〜' + Math.max.apply(null, n) + '%。さらに、連続日数1日ごとに+1%（最大+' + BONUS_MAX + '%）。' + (rb ? rb.name + '色（' + rb.w + '%）の日は、あたり確定！' : '');
+}
+function prizeCard() {
+  var h = '<div class="card"><b style="font-size:14px">ガチャのあたりの内容</b><p class="note">あたりが出たとき、この中から1つ選べます。</p><p class="note">' + rateNote() + '</p>'
+    + '<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px"><span style="font-size:13px">あたりの決め方</span><span class="seg"><button data-act="pmode" data-v="pick" class="' + (S.prizeRandom ? '' : 'on') + '">自分で選ぶ</button><button data-act="pmode" data-v="rand" class="' + (S.prizeRandom ? 'on' : '') + '">ランダム</button></span></div>'
+    + (S.prizeRandom ? '<p class="note">あたりが出ると、下の内容から「出やすさ」に応じて、1つ自動で決まります。出やすさは ×1〜×5（数字が大きいほど出やすい）です。</p>' : '');
+  if (!S.prizes.length) h += '<p class="note">まだありません</p>';
+  var tot = 0;
+  S.prizes.forEach(function (n) { tot += prizeWeight(n); });
+  S.prizes.forEach(function (n, i) {
+    if (ui.editPrize === n) {   // 名前を直しているところ
+      h += '<div class="row" style="gap:6px"><input id="pe" value="' + esc(n) + '" style="margin:0;flex:1;min-width:0"><button data-act="pesave" class="ghost" style="width:auto;white-space:nowrap;margin:0">保存</button><button data-act="peno" class="ghost" style="width:auto;white-space:nowrap;margin:0">キャンセル</button></div>'
+        + '<p class="note" style="margin:0 0 6px">' + (ui.perr ? '<span style="color:var(--r0)">' + ui.perr + '</span>　' : '') + '過去の記録の名前は、変わりません。</p>';
+      return;
+    }
+    var w = prizeWeight(n);
+    h += '<div class="row" style="gap:6px"><span style="flex:1;min-width:0">' + esc(n) + (S.prizeRandom ? '<small>' + Math.round(w * 100 / tot) + '%</small>' : '') + '</span>'
+      + (S.prizeRandom ? '<select id="pw' + i + '" aria-label="出やすさ" style="width:auto;margin:0;padding:4px 6px">' + [1, 2, 3, 4, 5].map(function (k) { return '<option value="' + k + '"' + (w === k ? ' selected' : '') + '>×' + k + '</option>'; }).join('') + '</select>' : '')
+      + '<button class="x u" data-act="editprize" data-v="' + i + '">編集</button><button class="x" data-act="delprize" data-v="' + i + '">削除</button></div>';
+  });
+  return h + '<div style="display:flex;gap:6px;margin-top:8px"><input id="np" placeholder="例: 好きなお菓子を食べる" style="margin-bottom:0"><button data-act="addprize" class="ghost" style="width:auto;white-space:nowrap">追加</button></div></div>';
+}
+function yuruCard() {   // ゆる枠の提案枚数
+  var n = yuruDaily();
+  return '<div class="card"><b style="font-size:14px">ゆる枠の提案</b><p class="note">通常の復習が終わったあと、1日に提案するゆる枠の最大枚数です。</p><p style="font-size:13px;margin:0 0 10px">いまの上限：<b style="font-size:24px;color:var(--ac);margin:0 2px">' + n + '</b> 枚</p>'
+    + '<span class="seg">' + [5, 10, 15].map(function (k) { return '<button data-act="ydaily" data-v="' + k + '" class="' + (n === k ? 'on' : '') + '">' + k + '枚</button>'; }).join('') + '</span>'
+    + '<div style="display:flex;gap:6px;margin-top:8px"><input id="yn" type="number" inputmode="numeric" min="1" max="99" placeholder="自分で入力（1〜99）" style="margin-bottom:0"><button data-act="ydset" class="ghost" style="width:auto;white-space:nowrap">設定</button></div>'
+    + (ui.yerr ? '<p class="note" style="color:var(--r0)">' + ui.yerr + '</p>' : '') + '</div>';
+}
+function recCard() {   // おすすめ日数（★）の設定
+  var f = S.rec.first, m = S.rec.mul;
+  function cell(id, sym, v, lo, hi, st, im, unit) { return '<label style="font-size:12px;color:var(--sub)">' + sym + '<div style="display:flex;align-items:center;gap:4px;margin-top:2px"><input id="' + id + '" type="number" inputmode="' + im + '" min="' + lo + '" max="' + hi + '" step="' + st + '" value="' + v + '" style="margin:0;min-width:0">' + (unit ? '<span style="font-size:13px;white-space:nowrap">' + unit + '</span>' : '') + '</div></label>'; }
+  var grid = 'display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:0 0 10px';
+  return '<div class="card"><b style="font-size:14px">おすすめ日数（★）</b><p class="note">手応えを選ぶと、スライダーの目盛りに ★ で示す日数です（×は、いつも1日）。日数は、自分で決めます。</p>'
+    + '<span class="seg"><button data-act="recshow" data-v="1" class="' + (S.recShow ? 'on' : '') + '">表示する</button><button data-act="recshow" data-v="0" class="' + (S.recShow ? '' : 'on') + '">表示しない</button></span><div style="height:10px"></div>'
+    + '<p class="note" style="margin:0 0 4px">前回の間隔が1日以下（初回など）のとき：日数（1〜21）</p><div style="' + grid + '">'
+    + cell('rf1', '△', f[0], 1, 21, 1, 'numeric') + cell('rf2', '○', f[1], 1, 21, 1, 'numeric') + cell('rf3', '◎', f[2], 1, 21, 1, 'numeric') + '</div>'
+    + '<p class="note" style="margin:0 0 4px">それ以外：前回の間隔の何倍後か（0.1〜10倍）</p><div style="' + grid + '">'
+    + cell('rm1', '△', m[0], 0.1, 10, 0.1, 'decimal', '倍') + cell('rm2', '○', m[1], 0.1, 10, 0.1, 'decimal', '倍') + cell('rm3', '◎', m[2], 0.1, 10, 0.1, 'decimal', '倍') + '</div>'
+    + '<div style="display:flex;gap:6px"><button data-act="recset">設定</button><button data-act="recreset" class="ghost">初期値に戻す</button></div>'
+    + (ui.rerr ? '<p class="note" style="color:var(--r0)">' + ui.rerr + '</p>' : '') + '</div>';
+}
+function applyTheme() {   // 'auto' は端末の白/黒設定に任せる
+  var r = document.documentElement;
+  if (S.theme === 'auto') r.removeAttribute('data-theme'); else r.setAttribute('data-theme', S.theme);
+}
+
+/* ===== 各タブの画面 ===== */
+function viewToday() {
+  var now = nowKey(), due = S.items.filter(function (i) { return i.due <= now; });
+  var hit = due.filter(function (i) { return tagsMatch(i, F.r); }).length;
+  var yl = due.filter(function (i) { return i.yuru; }).length;   // 期限が来ているゆる枠
+  return backupBanner() + filterBox('r', hit, due.length)
+    + sortRow('rs', RSORTS, S.rsort, S.rsort === 'rand' ? shuffleBtn() : '')
+    + (yl ? '<p class="note" style="margin:0 0 6px">ゆる枠 期限切れ ' + yl + ' 件</p>' : '')
+    + viewTodayBody();
+}
+function viewTodayBody() {
+  if (!ui.queue.length) {
+    var yd = yuruPool();
+    var normalLeft = normalDueItems().length;   // 絞込みの外も含めた、通常の残り
+    var em = '<div class="empty">' + (!S.items.length ? 'まず「追加」から項目を入れよう' : normalLeft > 0 ? 'この絞込みは終わりました。<br>ほかに、通常が ' + normalLeft + ' 件あります。' : '🎉 今日の復習は全部おわり！') + '</div>';
+    var t = today(), rem = yuruRemain(), pn = Math.min(yd.length, rem);
+    var oldN = yd.filter(yuruOld).length, oldMsg = oldN ? '<br>期限切れ' + YURU_OLD + '日以上が ' + oldN + ' 件あります（先に出します）。' : '';
+    var warn = yd.length >= YURU_WARN ? '<br><b>期限切れが' + YURU_WARN + '件以上たまっています。</b>' : '';
+    if (F.r.kind === 'normal' && yd.length && normalLeft === 0) {
+      if (rem > 0) em += '<div class="card" style="text-align:center"><p class="note" style="margin:0 0 8px">ゆる枠の復習が ' + yd.length + ' 件あります（やらなくてもOK）。今日は最大 ' + pn + ' 枚まで提案します。' + oldMsg + warn + (S.ndDay !== t && S.streak.last !== t ? '<br>今日は通常の復習がないので、1枚やると連続日数が更新されます。' : '') + '</p><button data-act="yuruon">ゆる枠をやる（' + pn + '枚）</button></div>';
+      else em += '<p class="note" style="text-align:center">ゆる枠は、今日の上限（' + yuruDaily() + '枚）までやりました。' + warn + '</p>';
+    }
+    return em;
+  }
+  var h = '<p class="note" style="margin:0 0 6px">今日の復習 ' + ui.queue.length + ' 件<br>× 忘れた ・ △ あやしい ・ ○ 思い出せた ・ ◎ 余裕（記録だけで、日数には影響しません）</p>';
+  ui.queue.forEach(function (id) { var it = byId(id); if (it) h += viewReviewCard(it); });
+  return h;
+}
+function fitTa(el) { el.style.height = 'auto'; el.style.height = (el.scrollHeight + el.offsetHeight - el.clientHeight) + 'px'; }   // メモ欄を、文字の行数に合わせて広げる
+function fitMemos() { document.querySelectorAll('textarea[data-hm]').forEach(fitTa); }
+function rmemoHtml(it) {   // 今回のメモ（決定すると、手応えの記録に入る）
+  ui.rmemo = ui.rmemo || {};
+  return '<input type="text" data-rmemo="' + it.id + '" maxlength="200" placeholder="今回のメモ（記録に残ります）" value="' + esc(ui.rmemo[it.id] || '') + '" style="margin:10px 0 0;padding:6px 10px;font-size:14px">';
+}
+function viewReviewCard(it) {
+  var id = it.id, ready = ui.shown[id] || (!it.back && !it.hasB), sel = ui.sel[id];
+  if (ui.pick[id] == null) ui.pick[id] = Math.min(it.iv, 21);   // 復習時の日数は21日後まで
+  var h = '<div class="card"><button class="ed" data-act="editr" data-v="' + id + '">編集</button>' + tagHtml(it) + '<p class="meta">これまで ' + it.n + '回復習 ・ 復習間隔 ' + ivText(it) + '</p>'
+    + '<div class="front">' + esc(it.front) + '</div>' + imgTag(it, 'f')
+    + (ready && (it.back || it.hasB) ? '<div class="back">' + esc(it.back) + imgTag(it, 'b') + '</div>' : '') + (ready ? rmemoHtml(it) : '') + histHtml(it);
+  if (!ready) return h + '<button data-act="show" data-v="' + id + '" style="margin-top:8px">答えを見る</button></div>';
+  h += '<div class="rates" style="margin-top:8px">';
+  SYM.forEach(function (s, r) {
+    h += '<button data-act="sel" data-v="' + id + '" data-r="' + r + '" style="background:var(' + COLORS[r] + ');opacity:' + (sel == null || sel === r ? 1 : 0.4) + ';' + (sel === r ? 'outline:3px solid var(--tx);outline-offset:1px' : '') + '">' + s + '</button>';
+  });
+  return h + '</div><p class="note" style="margin:4px 0">次の復習日</p>' + ivPick(ui.pick[id], id, S.recShow ? { d: recDays(it.iv, sel), sym: sel == null ? '' : SYM[sel] } : undefined)
+    + '<button data-act="rate" data-v="' + id + '"' + (sel == null ? ' disabled' : '') + '>'
+    + rateLabel(id) + '</button></div>';
+}
+function viewAdd() {
+  return '<div class="card"><textarea id="f" placeholder="問題・覚えたいこと">' + esc(ui.df) + '</textarea>'
+    + '<textarea id="b" placeholder="答え・メモ（なくてもOK）">' + esc(ui.db) + '</textarea>'
+    + imgRow('add') + kindPicker(ui.addYuru, 'ayuru') + tagPicker(ui.addTag, 'atag') + '<button data-act="add"' + (ui.busy ? ' disabled' : '') + '>' + (ui.busy ? '保存中…' : '追加する') + '</button></div>';
+}
+function viewList() {
+  if (ui.openId && byId(ui.openId)) return viewDetail(byId(ui.openId));
+  var sd = sortDef(S.sort);
+  var h = filterBox('l', S.items.filter(function (i) { return tagsMatch(i, F.l); }).length, S.items.length);
+  h += sortRow('so', SORTS, S.sort, dirBtn('sdir', sd, S.sortDir));
+  h += '<input id="s" placeholder="検索（問題・答え・タグ・メモ）" value="' + esc(ui.filter) + '">';
+  var l = listRows();
+  h += bulkBar(l);
+  if (!l.length) h += '<div class="empty">項目がありません</div>';
+  l.forEach(function (i) {
+    var on = ui.bulk && ui.bsel[i.id];
+    h += '<div class="row"' + (on ? ' style="outline:2px solid var(--ac);outline-offset:-2px;border-radius:10px"' : '') + '><div data-act="' + (ui.bulk ? 'bpick' : 'edit') + '" data-v="' + i.id + '" style="flex:1;cursor:pointer">' + (ui.bulk ? '<span style="font-size:18px;margin-right:6px">' + (on ? '☑' : '☐') + '</span>' : '') + esc(i.front.slice(0, 60))
+      + '<small>' + (i.hasF || i.hasB ? '📷 ' : '') + (i.yuru ? 'ゆる枠 ・ ' : '') + (i.tags.length ? esc(i.tags.join(' / ')) + ' ・ ' : '') + '復習' + i.n + '回 ・ 間隔 ' + ivText(i) + ' ・ 次回 ' + dueLabel(i) + '</small>'
+      + (i.hist.length ? '<small style="font-size:14px">' + symStr(i, 12) + '</small>' : '')
+      + (memoHit(i, ui.filter) ? '<small style="color:var(--ac)">メモ：' + esc(memoHit(i, ui.filter)) + '</small>' : '') + '</div>'
+      + (ui.bulk ? '' : '<div style="display:flex"><button class="x u" data-act="edit" data-v="' + i.id + '">編集</button>'
+      + '<button class="x" data-act="del" data-v="' + i.id + '">削除</button></div>') + '</div>';
+  });
+  return h;
+}
+function listRows() {   // 学習中タブに出ているカード（絞込み・検索・並び替えを反映）
+  return S.items.filter(function (i) { return tagsMatch(i, F.l) && (i.front + i.back + i.tags.join(' ') + '\n' + memoText(i)).indexOf(ui.filter) >= 0; }).sort(sortFn(S.sort, S.sortDir));
+}
+function memoText(i) { return i.hist.map(function (h) { return h.m || ''; }).filter(Boolean).join('\n'); }   // 復習の記録のメモ（検索の対象）
+function memoHit(i, q) {   // 検索ことばが「記録のメモだけ」に当たったとき、その前後の文字を返す（問題・答え・タグに当たっていれば空）
+  if (!q || (i.front + i.back + i.tags.join(' ')).indexOf(q) >= 0) return '';
+  for (var k = i.hist.length - 1; k >= 0; k--) {
+    var m = i.hist[k].m || '', p = m.indexOf(q);
+    if (p >= 0) return (p > 12 ? '…' : '') + m.slice(Math.max(0, p - 12), p + q.length + 20) + (p + q.length + 20 < m.length ? '…' : '');
+  }
+  return '';
+}
+function selIds(rows) { return (rows || listRows()).filter(function (i) { return ui.bsel[i.id]; }).map(function (i) { return i.id; }); }   // 選んだもののうち、いま画面に出ているものだけ
+function bulkBar(rows) {   // 一括操作（複数のカードを選んで、まとめて変える）
+  if (!ui.bulk) return '<div style="text-align:right;margin:2px 0 6px"><button data-act="bulk" class="ghost" style="width:auto;padding:6px 14px;font-size:13px">選択して一括操作</button></div>';
+  var n = selIds(rows).length, off = n ? '' : ' disabled';
+  var h = '<div class="card"><div style="display:flex;align-items:center;justify-content:space-between"><b style="font-size:14px">' + n + ' 件を選択中</b>'
+    + '<button data-act="bulkoff" class="ghost" aria-label="一括操作を閉じる" style="width:34px;height:34px;padding:0;margin:0;border-radius:50%;font-size:16px;line-height:1">✕</button></div>'
+    + '<div style="display:flex;gap:6px;margin:8px 0"><button data-act="ball" class="ghost" style="flex:1;margin:0">表示中を全て選択</button><button data-act="bnone" class="ghost" style="flex:1;margin:0">選択を外す</button></div>'
+    + '<div style="display:flex;gap:6px;margin-bottom:8px"><button data-act="byuru"' + off + ' class="ghost" style="flex:1;margin:0">ゆる枠にする</button><button data-act="bnormal"' + off + ' class="ghost" style="flex:1;margin:0">通常にする</button></div>'
+    + '<div style="display:flex;gap:6px"><button data-act="btagp" class="ghost"' + off + ' style="flex:1;margin:0">タグをつける・外す</button><button data-act="bdel"' + off + ' style="flex:1;margin:0;background:var(--r0)">削除</button></div>';
+  if (ui.bpanel === 'tag' && n) {
+    var rm = ui.btmode === 'rm';
+    h += '<div style="margin-top:10px"><span class="seg"><button data-act="btmode" data-v="add" class="' + (rm ? '' : 'on') + '">追加する</button><button data-act="btmode" data-v="rm" class="' + (rm ? 'on' : '') + '">外す</button></span>'
+      + (S.tags.length ? '<p class="note" style="margin:8px 0 6px">タグをタップすると、選んだ ' + n + ' 件' + (rm ? 'から外します。' : 'に追加します。') + '</p><div class="pk">' + S.tags.map(function (t) { return '<button data-act="btag" data-v="' + esc(t) + '">' + esc(t) + '</button>'; }).join('') + '</div>' : '<p class="note">タグがありません。設定タブで作れます。</p>') + '</div>';
+  }
+  if (ui.bmsg) h += '<p class="note" style="margin:8px 0 0">' + esc(ui.bmsg) + '</p>';
+  return h + '<button data-act="bulkoff" class="ghost" style="margin-top:8px">完了</button></div>';
+}
+function bulkSet(y) {   // 選んだカードを、ゆる枠／通常にする
+  var ids = selIds(), n = 0;
+  S.items.forEach(function (i) { if (ids.indexOf(i.id) >= 0 && !!i.yuru !== y) { i.yuru = y; n++; } });
+  if (n) { save(); buildQueue(); }
+  ui.bmsg = n + ' 枚を' + (y ? 'ゆる枠' : '通常') + 'にしました。' + (ids.length - n ? '（' + (ids.length - n) + ' 枚は、もともとそうでした）' : '');
+}
+function bulkTag(t, rm) {   // 選んだカードに、タグを足す／外す
+  var ids = selIds(), n = 0;
+  S.items.forEach(function (i) {
+    if (ids.indexOf(i.id) < 0) return;
+    var has = i.tags.indexOf(t) >= 0;
+    if (rm && has) { i.tags = i.tags.filter(function (x) { return x !== t; }); n++; }
+    else if (!rm && !has) { i.tags.push(t); n++; }
+  });
+  if (n) { save(); buildQueue(); }
+  ui.bmsg = '「' + t + '」を ' + n + ' 枚' + (rm ? 'から外しました。' : 'に追加しました。');
+}
+function deleteMany(ids) {   // 選んだカードを、まとめて削除する
+  S.items = S.items.filter(function (i) { return ids.indexOf(i.id) < 0; });
+  if (ui.openId && ids.indexOf(ui.openId) >= 0) ui.openId = null;
+  ui.bsel = {}; save(); buildQueue();
+  if (IMG.ok) ids.forEach(function (id) { revokeUrl(id + ':f'); revokeUrl(id + ':b'); imgDel([id + ':f', id + ':b']).catch(noop); });   // 画像も一緒に消す
+  ui.bmsg = ids.length + ' 枚を削除しました。';
+}
+function viewBulkConf(c) {   // ゆる枠・通常・タグの一括変更の確認
+  var n = selIds().length, q, note;
+  if (c.k === 'yuru') { q = '選んだ ' + n + ' 枚を「ゆる枠」にしますか？'; note = '通常の復習には出なくなり、通常が終わったあとの提案に出ます。あとで通常に戻せます。'; }
+  else if (c.k === 'normal') { q = '選んだ ' + n + ' 枚を「通常」にしますか？'; note = '通常の復習に出るようになります。期限が来ているカードは、今日の復習に増えます。'; }
+  else { q = '「' + esc(c.t) + '」を、選んだ ' + n + ' 枚' + (c.rm ? 'から外しますか？' : 'に追加しますか？'); note = c.rm ? 'ほかのタグは、そのまま残ります。' : 'すでについているカードは、そのままです。'; }
+  return '<div class="modal"><div class="card" style="margin:0;max-width:360px;width:100%"><b>' + q + '</b><p class="note" style="margin:8px 0 14px">' + note + '</p>'
+    + '<button data-act="bconfyes" style="margin-bottom:8px">する</button><button data-act="bconfno" class="ghost">キャンセル</button></div></div>';
+}
+function viewDelBulk() {
+  return '<div class="modal"><div class="card" style="margin:0;max-width:360px;width:100%"><b>選んだ ' + selIds().length + ' 枚のカードを削除しますか？</b>'
+    + '<p class="note" style="margin:8px 0 14px">復習の記録や画像も一緒に消えます。元に戻せません。</p>'
+    + '<button data-act="bdelyes" style="background:var(--r0);margin-bottom:8px">削除する</button><button data-act="bdelno" class="ghost">キャンセル</button></div></div>';
+}
+function sameSet(a, b) { return a.slice().sort().join('\u0001') === b.slice().sort().join('\u0001'); }
+function editDirty() {   // 編集画面に、保存していない変更があるか（記録のメモ・日付・手応えは、その場で保存されるので対象外）
+  var it = byId(ui.openId), d = ui.def, v;
+  if (!it) return false;
+  if (d) {
+    v = parseInt(d.i, 10);
+    if (String(d.f).trim() !== it.front || String(d.b).trim() !== it.back || (v >= 1 && v !== it.iv)) return true;
+  }
+  return !sameSet(ui.editTag || [], it.tags) || !!ui.editYuru !== !!it.yuru || imgOps(ui.pimg.edit, it).length > 0;
+}
+function askDiscard(p) {   // 変更を捨てていいか、確認を出す（変更があるときだけ）。出したら true
+  if (ui.openId && editDirty()) { ui.discard = p; return true; }
+  return false;
+}
+function viewDiscard() {   // 保存していない変更を破棄する確認（カードの削除と同じ型）
+  return '<div class="modal"><div class="card" style="margin:0;max-width:360px;width:100%"><b>保存していない変更があります。破棄しますか？</b>'
+    + '<p class="note" style="margin:8px 0 14px">編集した内容は保存されず、元に戻せません。</p>'
+    + '<button data-act="discardyes" style="background:var(--r0);margin-bottom:8px">破棄する</button><button data-act="discardno" class="ghost">キャンセル</button></div></div>';
+}
+function viewRecReset() {   // おすすめ日数を初期値に戻す確認（カードの削除と同じ型）
+  return '<div class="modal"><div class="card" style="margin:0;max-width:360px;width:100%"><b>おすすめ日数を初期値に戻しますか？</b>'
+    + '<p class="note" style="margin:8px 0 14px">いまの設定は消えて、次の値になります。<br>初回など：△' + REC_FIRST[0] + '日・○' + REC_FIRST[1] + '日・◎' + REC_FIRST[2] + '日<br>2回目以降：△' + REC_MUL[0] + '倍・○' + REC_MUL[1] + '倍・◎' + REC_MUL[2] + '倍</p>'
+    + '<button data-act="recresetyes" style="background:var(--r0);margin-bottom:8px">戻す</button><button data-act="recresetno" class="ghost">キャンセル</button></div></div>';
+}
+function viewDelBroken() {   // 壊れたデータの控えを消す確認（カードの削除と同じ型）
+  return '<div class="modal"><div class="card" style="margin:0;max-width:360px;width:100%"><b>壊れたデータの控えを削除しますか？</b>'
+    + '<p class="note" style="margin:8px 0 14px">読み込めなかったデータの控えが消えます。元に戻せません。必要なら、先に「中身を表示」でコピーしてください。' + (NOSAVE ? '<br>削除すると、保存が再開します。' : '') + '</p>'
+    + '<button data-act="brokenDel" style="background:var(--r0);margin-bottom:8px">削除する</button><button data-act="brokenAskNo" class="ghost">キャンセル</button></div></div>';
+}
+function viewDelImg() {   // 使われていない画像を整理する確認（カードの削除と同じ型）
+  var n = ui.imgStat ? ui.imgStat.orphans : 0;
+  return '<div class="modal"><div class="card" style="margin:0;max-width:360px;width:100%"><b>使われていない画像を整理しますか？</b>'
+    + '<p class="note" style="margin:8px 0 14px">どのカードにも使われていない画像' + (n ? n + '枚' : '') + 'を削除します。元に戻せません。</p>'
+    + '<button data-act="imgcleanyes" style="background:var(--r0);margin-bottom:8px">削除する</button><button data-act="imgcleanno" class="ghost">キャンセル</button></div></div>';
+}
+function dow(d) { return '日月火水木金土'[new Date(d + 'T00:00:00').getDay()]; }
+function histItem(it, k) {   // 復習の記録を1件（年表の1行。タップで開いて直す）
+  var r = it.hist[k], open = ui.hopen === k, num = typeof r.r === 'number';
+  var head = '<div data-act="hopen" data-v="' + k + '"' + (open ? ' class="op"' : '') + '><span class="cp" style="background:' + (num ? 'var(--r' + r.r + ')' : 'var(--sub)') + '">' + (num ? SYM[r.r] : '指') + '</span>'
+    + '<p class="tld">' + (r.d.slice(0, 4) !== today().slice(0, 4) ? r.d.slice(0, 4) + '/' : '') + md(r.d) + '（' + dow(r.d) + '）' + (r.iv ? '<span class="tls">　次は' + ivLabel(r.iv) + '</span>' : '') + '</p>'
+    + (!open && r.m ? '<p class="tlm">' + esc(r.m) + '</p>' : '') + '</div>';
+  if (!open) return '<div class="tli">' + head + '</div>';
+  var sy = SYM.map(function (s, q) {
+    return '<button data-act="sethr" data-v="' + k + '" data-r="' + q + '" class="ghost" style="width:34px;height:40px;flex:none;padding:0;margin:0;font-size:17px;' + (r.r === q ? 'background:var(--r' + q + ');color:#fff;border-color:transparent' : '') + '">' + s + '</button>';
+  }).join('') + (num ? '' : '<button class="ghost" disabled style="width:34px;height:40px;flex:none;padding:0;margin:0">指</button>');
+  return '<div class="tli">' + head + '<div style="background:var(--bg);border:1px solid var(--bd);border-radius:12px;padding:10px;margin:6px 0 0 -44px">'
+    + '<div style="display:flex;gap:5px;align-items:center;margin-bottom:8px"><input type="date" data-hd="' + k + '" value="' + r.d + '" style="flex:1 1 0;min-width:0;width:auto;height:40px;box-sizing:border-box;margin:0;padding:4px 6px">' + sy + '</div>'
+    + '<textarea data-hm="' + k + '" rows="1" maxlength="200" placeholder="メモ（つまずいた点など）" style="margin:0;padding:4px 8px;font-size:14px;min-height:0;resize:none;overflow:hidden;field-sizing:content">' + esc(r.m || '') + '</textarea>'
+    + '<div style="display:flex;justify-content:space-between;align-items:center;margin-top:8px"><button class="ghost" data-act="delhist" data-v="' + k + '" style="width:auto;margin:0;padding:4px 14px;font-size:13px;white-space:nowrap;color:var(--r0);border-color:var(--r0)">削除</button>'
+    + '<button class="ghost" data-act="hopen" data-v="' + k + '" style="width:auto;margin:0;padding:4px 14px;font-size:13px;white-space:nowrap">完了</button></div></div></div>';
+}
+function histSection(it) {   // 編集画面の「復習の記録」（カードの開始タグだけを返す）
+  if (ui.hfor !== it.id) { ui.hfor = it.id; ui.hopen = null; ui.hadd = false; }
+  var cnt = [0, 0, 0, 0], k;
+  it.hist.forEach(function (x) { if (typeof x.r === 'number' && x.r >= 0 && x.r <= 3) cnt[x.r]++; });
+  var h = '<div class="card"><b style="font-size:14px">復習の記録（' + it.n + '回）</b>'
+    + '<p class="note" style="margin:4px 0 6px">いまの間隔: ' + ivText(it) + '　タップして、日付・手応え・メモを直せます。</p>'
+    + '<p class="note" style="margin:0 0 10px">' + SYM.map(function (s, r) { return s + ' ' + cnt[r]; }).join('　') + '</p>';
+  if (ui.hadd) {
+    h += '<div class="row" style="align-items:center;flex-wrap:wrap;gap:6px"><input type="date" id="hd" value="' + (ui.hdate || today()) + '" style="width:auto;margin:0;padding:4px 6px;font-size:13px">'
+      + '<select id="hr" style="width:auto;margin:0;padding:4px;font-size:16px">' + symOptions(ui.hsym) + '</select>'
+      + '<button data-act="addhist" class="ghost" style="width:auto;padding:4px 12px;font-size:13px">追加</button>'
+      + '<button data-act="haddno" class="ghost" style="width:auto;padding:4px 12px;font-size:13px">閉じる</button></div>';
+  } else h += '<button data-act="haddopen" class="ghost" style="margin:0 0 10px">+ 記録を追加</button>';
+  if (!it.hist.length) return h + '<p class="note">まだ記録がありません</p>';
+  h += '<div class="tl">';
+  for (k = it.hist.length - 1; k >= 0; k--) h += histItem(it, k);
+  return h + '</div>';
+}
+function viewDelHist(it, k) {   // 記録を1件消す確認（カードの削除と同じ型）
+  var r = it.hist[k];
+  return '<div class="modal"><div class="card" style="margin:0;max-width:360px;width:100%"><b>この記録を削除しますか？</b>'
+    + '<p class="note" style="margin:8px 0 14px">' + esc(it.front.slice(0, 60)) + '<br>' + esc(r.d) + '　' + (SYM[r.r] || '') + (r.m ? '　「' + esc(r.m.slice(0, 40)) + '」' : '') + '<br>復習回数も1減り、元に戻せません。</p>'
+    + '<button data-act="delhistyes" style="background:var(--r0);margin-bottom:8px">削除する</button><button data-act="delhistno" class="ghost">キャンセル</button></div></div>';
+}
+function viewDetail(it) {
+  var h = '<button data-act="back" class="ghost" style="margin-bottom:10px">' + ({ today: '← 復習に戻る', sched: '← 予定に戻る' }[ui.from] || '← 一覧に戻る') + '</button>';
+  var dr = ui.def || { f: it.front, b: it.back, i: it.iv >= 1 ? it.iv : '' };
+  h += '<div class="card"><textarea id="ef">' + esc(dr.f) + '</textarea><textarea id="eb" placeholder="答え・メモ">' + esc(dr.b) + '</textarea>'
+    + imgRow('edit') + kindPicker(ui.editYuru, 'eyuru') + tagPicker(ui.editTag, 'etag') + '<p class="note" style="margin:0 0 4px">復習間隔（日後）</p>'
+    + '<input id="ei" type="number" min="1" inputmode="numeric" value="' + esc(dr.i) + '"><button data-act="save"' + (ui.busy ? ' disabled' : '') + '>' + (ui.busy ? '保存中…' : '保存') + '</button></div>';
+  h += histSection(it);
+  return h + '</div><button class="ghost" data-act="del" data-v="' + it.id + '" style="color:var(--r0);border-color:var(--r0);margin-top:4px">このカードを削除</button>';
+}
+function viewSchedule() {
+  var t = today(), days = [], k;
+  for (k = 0; k < 7; k++) days.push(addDays(t, ui.sw * 7 + k));
+  if (!ui.sday || days.indexOf(ui.sday) < 0) ui.sday = days[0];
+  var inWeek = S.items.filter(function (i) { return days.indexOf(dueDay(i)) >= 0; });   // この週に予定があるカード（絞り込み前）
+  var hitWeek = inWeek.filter(function (i) { return tagsMatch(i, F.s); }).length;
+  var counts = days.map(function (d) { return S.items.filter(function (i) { return dueDay(i) === d && tagsMatch(i, F.s); }).length; });
+  var max = Math.max.apply(null, counts.concat([1])), total = counts.reduce(function (a, b) { return a + b; }, 0);
+  var top = counts.indexOf(Math.max.apply(null, counts));
+  var h = filterBox('s', hitWeek, inWeek.length) + sortRow('ss', SORTS, S.ssort, dirBtn('ssdir', sortDef(S.ssort), S.ssortDir)) + '<div class="card"><div class="ivh" style="margin-bottom:6px"><span><b style="font-size:14px">' + md(days[0]) + ' 〜 ' + md(days[6]) + '</b>　' + total + '枚</span>'
+    + '<span class="seg"><button data-act="swk" data-v="-1"' + (ui.sw < 1 ? ' disabled' : '') + '>‹ 前</button><button data-act="swk" data-v="0">今週</button><button data-act="swk" data-v="1">次 ›</button></span></div>'
+    + '<div style="display:flex;gap:4px;height:150px;align-items:flex-end">';
+  days.forEach(function (d, i) {
+    var on = d === ui.sday, bar = counts[i] ? Math.max(6, Math.round(counts[i] / max * 90)) : 3;
+    h += '<button data-act="sday" data-v="' + d + '" style="flex:1;height:100%;padding:0;background:none;color:var(--tx);display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:3px;border-radius:8px">'
+      + '<span style="font-size:12px;font-weight:' + (on ? 700 : 400) + '">' + counts[i] + '</span>'
+      + '<span style="display:block;width:100%;height:' + bar + 'px;border-radius:6px 6px 2px 2px;background:' + (counts[i] ? 'var(--ac)' : 'var(--bd)') + ';opacity:' + (on || !counts[i] ? 1 : 0.55) + '"></span>'
+      + '<span style="font-size:11px;line-height:1.25;color:' + (on ? 'var(--tx)' : 'var(--sub)') + ';font-weight:' + (on ? 700 : 400) + ';border-bottom:2px solid ' + (on ? 'var(--ac)' : 'transparent') + '">' + (d === t ? '今日' : dayLabel(d)) + '<br>' + md(d) + '</span></button>';
+  });
+  h += '</div>' + (total ? '<p class="note" style="margin:6px 0 0">いちばん多い日: ' + md(days[top]) + '（' + dayLabel(days[top]) + '）' + counts[top] + '枚</p>' : '') + '</div>';
+  var list = S.items.filter(function (i) { return dueDay(i) === ui.sday && tagsMatch(i, F.s); }).sort(sortFn(S.ssort, S.ssortDir));   // その日の中の順番（初期値は、期限の近い順）
+  h += '<p class="note" style="margin:2px 0 6px"><b style="font-size:14px;color:var(--tx)">' + md(ui.sday) + '（' + dayLabel(ui.sday) + '）の復習 ' + list.length + '枚</b>　日付や時刻は自由に直せます</p>';
+  if (!list.length) h += '<div class="empty" style="padding:20px 0">この日の復習はありません</div>';
+  list.forEach(function (i) {
+    var late = i.due.slice(0, 10) < t;
+    h += '<div class="card" style="padding:10px"><button class="ed" data-act="edits" data-v="' + i.id + '">編集</button><div style="font-size:15px;white-space:pre-wrap">' + esc(i.front.slice(0, 60)) + '</div>'
+      + '<p class="meta" style="margin:2px 0 8px">' + (late ? '<span style="color:var(--r0)">期限切れ（' + md(i.due) + '）</span> ・ ' : '') + (i.yuru ? 'ゆる枠 ・ ' : '') + (i.tags.length ? esc(i.tags.join(' / ')) + ' ・ ' : '') + '復習' + i.n + '回 ・ 間隔 ' + ivText(i) + (i.hist.length ? ' ・ ' + symStr(i, 8) : '') + '</p>'
+      + '<div style="display:flex;gap:6px;align-items:center"><button class="ghost" data-act="shift" data-v="' + i.id + '" data-n="-1" style="width:auto;padding:6px 10px;font-size:13px">−1日</button>'
+      + '<input type="datetime-local" data-due="' + i.id + '" value="' + (i.due.length > 10 ? i.due : i.due + 'T00:00') + '" style="flex:1;min-width:0;margin:0;padding:6px;font-size:13px">'
+      + '<button class="ghost" data-act="shift" data-v="' + i.id + '" data-n="1" style="width:auto;padding:6px 10px;font-size:13px">+1日</button></div></div>';
+  });
+  return h;
+}
+function recordCard() {   // 連続日数の記録（最長・いま・復習した日・復習した枚数）
+  var days = 0, cards = 0, k, cur = streakNow();
+  for (k in S.log) { if (S.log[k] > 0) { days++; cards += S.log[k]; } }
+  var cell = function (n, u, label) { return '<div style="flex:1;text-align:center"><div style="font-size:11px;color:var(--sub);line-height:1.3;min-height:29px;display:flex;align-items:flex-end;justify-content:center">' + label + '</div><div><b style="font-size:22px">' + n + '</b><span style="font-size:12px;color:var(--sub)"> ' + u + '</span></div></div>'; };
+  return '<div class="card"><b style="font-size:14px">連続日数の記録</b><div style="display:flex;gap:6px;margin-top:8px">' + cell(Math.max(S.best || 0, cur), '日', '最長連続') + cell(cur, '日', 'いまの連続') + cell(days, '日', '復習した日数') + cell(cards, '枚', '復習した枚数') + '</div></div>';
+}
+function viewGacha() {
+  var st = gachaState(), g = st.todays, big = 'text-align:center;min-height:0;margin:8px 0';
+  var h = '<div class="card"><b style="font-size:14px">🎰 ご褒美ガチャ</b>' + shine(machineSvg(ui.anim ? 'shake' : ''), st.color && (!st.todays || ui.anim) ? st.color : null);
+  if (ui.anim) {
+    h += '<div class="front" style="' + big + '">ガチャガチャ…</div>';
+  } else if (g) {
+    if (!g.hit) h += '<div class="front pop" style="' + big + '">はずれ…また明日！</div>';
+    else if (g.prize != null) h += '<div class="front pop" style="' + big + '">🎉 あたり！<br>「' + esc(g.prize) + '」</div>';
+    else if (!S.prizes.length) h += '<div class="front pop" style="' + big + '">🎉 あたり！</div><p class="note" style="text-align:center">「設定」タブであたりの内容を登録すると、選べます。</p>';
+    else {
+      h += '<div class="front pop" style="' + big + '">🎉 あたり！</div><p class="note" style="text-align:center">好きなものを1つ選んでください（タップで決定）</p><div class="pk" style="justify-content:center">';
+      S.prizes.forEach(function (n, i) { h += '<button data-act="prize" data-v="' + i + '">' + esc(n) + '</button>'; });
+      h += '</div>';
+    }
+    h += '<p class="note" style="text-align:center">' + (st.color ? colorLabel(st.color) + '<br>' : '') + '今日はもう引きました。次は明日です。</p>';
+  } else if (!S.prizes.length) {
+    h += '<p class="note" style="text-align:center">「設定」タブで、あたりの内容を1つ以上登録してください。</p><button data-act="tab" data-v="set" class="ghost">設定を開く</button>';
+  } else if (st.due > 0) {
+    h += '<p class="note" style="text-align:center">復習があと' + st.due + '件残っています。全部終えると引けます。</p><button disabled>ガチャを引く</button>';
+  } else if (!st.done) {
+    h += '<p class="note" style="text-align:center">今日はまだ復習していません。1枚以上復習すると引けます。</p><button disabled>ガチャを引く</button>';
+  } else if (!st.color) {
+    h += '<p class="note" style="text-align:center">今日の復習を消化しきると、色とあたり確率が決まって引けます。</p><button disabled>ガチャを引く</button>';
+  } else {
+    h += '<p class="note" style="text-align:center">復習おつかれさま！1日1回。' + colorLabel(st.color) + '' + (S.prizeRandom ? '<br>あたりの内容は、' + (Object.keys(S.pweights).length ? '出やすさに応じて' : '等確率で') + 'ランダムに決まります' : '') + '</p><button data-act="draw">ガチャを引く</button>';
+  }
+  return h + '</div>' + recordCard();
+}
+function viewSettings() {
+  var p = readPrev();
+  var h = themeCard() + prizeCard() + recCard() + tagCard() + yuruCard() + imageCard() + '<div class="card"><b style="font-size:14px">バックアップ</b><p class="note">「ファイルに書き出す」で、全データを1つのファイルにして保存します（iPhoneは、共有メニューの「ファイルに保存」で、iCloud Driveなどへ）。復元は、そのファイルを選びます。ファイルには、カードと記録に加えて、添付した画像も入ります。テキストでの書き出しには、画像は入りません。</p>'
+    + backupLine() + persistLine() + '<button data-act="exportfile" style="margin-bottom:8px">ファイルに書き出す</button>'
+    + '<button class="ghost" data-act="importfile">ファイルを選んで復元</button>'
+    + '<input type="file" id="bkfile" accept=".json,application/json,text/plain" style="display:none">'
+    + (ui.msg ? '<p class="note" style="margin:10px 0 0;color:var(--tx)">' + esc(ui.msg) + '</p>' : '')
+    + (ui.bkReady ? '<button data-act="bkshare" style="margin-top:8px">保存先を選ぶ</button>' : '')
+    + '<p class="note" style="margin:16px 0 6px">予備：テキストでの書き出し・復元（ファイルが使えないとき用）</p>'
+    + '<textarea id="bk">' + esc(ui.bk) + '</textarea><button class="ghost" data-act="export" style="margin-bottom:8px">テキストで書き出す</button>'
+    + '<button class="ghost" data-act="import">テキストを確認して復元</button>' + '</div>';
+  if (p && Array.isArray(p.items)) h += '<div class="card"><b style="font-size:14px">復元前の状態</b><p class="note">復元する直前のデータ（カード' + p.items.length + '枚）を1つだけ控えています。</p><button class="ghost" data-act="undo">復元前の状態に戻す</button></div>';
+  return h;
+}
+
+/* ===== 確認ダイアログ ===== */
+function viewDelTag(g) {
+  var n = S.items.filter(function (i) { return i.tags.indexOf(g) >= 0; }).length;
+  return '<div class="modal"><div class="card" style="margin:0;max-width:360px;width:100%"><b>タグ「' + esc(g) + '」を削除しますか？</b>'
+    + '<p class="note" style="margin:8px 0 14px">このタグがついた' + n + '枚のカードからタグを外します。カード自体は消えません。</p>'
+    + '<button data-act="tagyes" style="background:var(--r0);margin-bottom:8px">削除する</button><button data-act="tagno" class="ghost">キャンセル</button></div></div>';
+}
+function viewDelPrize(n) {
+  return '<div class="modal"><div class="card" style="margin:0;max-width:360px;width:100%"><b>あたりの内容「' + esc(n) + '」を削除しますか？</b>'
+    + '<p class="note" style="margin:8px 0 14px">あたりの内容の一覧から消えます。</p>'
+    + '<button data-act="prizeyes" style="background:var(--r0);margin-bottom:8px">削除する</button><button data-act="prizeno" class="ghost">キャンセル</button></div></div>';
+}
+function viewPending(p) {
+  var undo = p.kind === 'undo';
+  return '<div class="modal"><div class="card" style="margin:0;max-width:360px;width:100%"><b>' + (undo ? '復元前の状態に戻しますか？' : 'このデータで復元しますか？') + '</b>'
+    + '<p class="note" style="margin:8px 0 14px">復元後のカード: ' + p.cards + '枚（いまは' + S.items.length + '枚）'
+    + (p.skipped ? '<br>読み取れないカード' + p.skipped + '枚は除きます。' : '')
+    + (p.images ? '<br>画像' + Object.keys(p.images).length + '枚も復元します（いまある画像は、そのまま残します）。' : '')
+    + '<br>いまのデータは上書きされますが、' + (undo ? 'この操作もあとで元に戻せます。' : '直前の状態を1つ控えて、あとで戻せます。') + '</p>'
+    + '<button data-act="impyes" style="margin-bottom:8px">' + (undo ? '戻す' : '復元する') + '</button><button data-act="impno" class="ghost">キャンセル</button></div></div>';
+}
+function viewDelete(it) {
+  return '<div class="modal"><div class="card" style="margin:0;max-width:360px;width:100%"><b>このカードを削除しますか？</b>'
+    + '<p class="note" style="margin:8px 0 14px">' + esc(it.front.slice(0, 60)) + '<br>削除すると復習の記録' + (it.hasF || it.hasB ? 'と、添付した画像' : '') + 'も消え、元に戻せません。</p>'
+    + '<button data-act="delyes" style="background:var(--r0);margin-bottom:8px">削除する</button><button data-act="delno" class="ghost">キャンセル</button></div></div>';
+}
+
+/* ===== 描画 ===== */
+function render() {
+  applyTheme();
+  markNormalDue();
+  var go = ui.sgo && !reduceMotion();   // 連続日数を更新した直後だけ、アニメを始める
+  ui.sgo = false;
+  if (go) beginStreakAnim();
+  var t = today();
+  var due = normalDueItems().length;   // 上の「今日の復習」は通常カードだけ
+  var h = '<h1>🧠 復習リマインダー</h1><div class="stats">' + stat(due, '今日の復習') + stat(S.log[t] || 0, '今日やった数') + streakStat() + '</div>';
+  h += brokenCard();
+  if (ui.err) h += '<div class="card" style="border-color:var(--r0);color:var(--r0);font-size:13px">' + esc(ui.err) + '</div>';
+  h += { today: viewToday, add: viewAdd, list: viewList, gacha: viewGacha, sched: viewSchedule, set: viewSettings }[ui.tab]();
+  if (ui.delId && byId(ui.delId)) h += viewDelete(byId(ui.delId));
+  if (ui.pending) h += viewPending(ui.pending);
+  if (ui.zoom) h += viewZoom(ui.zoom);
+  if (ui.delTag) h += viewDelTag(ui.delTag);
+  if (ui.delPrize) h += viewDelPrize(ui.delPrize);
+  if (ui.delBulk) h += viewDelBulk();
+  if (ui.delHist && byId(ui.delHist.id) && byId(ui.delHist.id).hist[ui.delHist.k]) h += viewDelHist(byId(ui.delHist.id), ui.delHist.k);
+  if (ui.brokenAsk && ui.broken) h += viewDelBroken();
+  if (ui.delImg) h += viewDelImg();
+  if (ui.recAsk) h += viewRecReset();
+  if (ui.discard) h += viewDiscard();
+  if (ui.bconf) h += viewBulkConf(ui.bconf);
+  if (ui.sanim) h += viewStreakOverlay();   // 連続日数が更新されたとき、画面の中央に大きく出す
+  $('app').innerHTML = h;
+  ui.sin = false;   // 現れる動きは、最初の1回だけ
+  if (go) startStreakAnim();
+  loadImgs();
+  fitMemos();
+  $('nav').innerHTML = TABS.map(function (x) {
+    return '<button data-act="tab" data-v="' + x[0] + '" class="' + (ui.tab === x[0] ? 'on' : '') + '">' + x[1] + '</button>';
+  }).join('');
+}
+
+/* ===== 操作の受け付け ===== */
+function captureDrafts() {   // 画面を描き直す前に、入力途中の文字を退避する
+  if ($('f')) { ui.df = $('f').value; ui.db = $('b').value; }
+  if ($('ef')) ui.def = { f: $('ef').value, b: $('eb').value, i: $('ei').value };
+}
+var ACTIONS = {   // data-act の名前 → 処理。false を返すと、画面を描き直さない
+  tab: function (v) { if (askDiscard({ a: 'tab', v: v })) return; ui.tab = v; ui.openId = null; ui.from = ''; ui.msg = ''; ui.imsg = ''; ui.pending = null; resetPimg('edit'); ui.bulk = false; ui.bsel = {}; ui.bpanel = ''; ui.bmsg = ''; ui.delBulk = false; ui.bconf = null; ui.editPrize = null; ui.perr = ''; if (v === 'today') buildQueue(); if (v === 'set' && IMG.ok) imgSync().catch(noop); },
+  // 復習
+  show: function (v) { ui.shown[v] = true; },
+  pick: function (v, el) { ui.pick[v] = +el.dataset.d; },
+  unit: function (v, el) { var toHours = el.dataset.u === 'h'; if (toHours !== (ui.pick[v] < 1)) ui.pick[v] = toHours ? 3 / 24 : 1; },
+  sel: function (v, el) { ui.sel[v] = ui.sel[v] === +el.dataset.r ? null : +el.dataset.r; },   // 同じ記号をもう一度押すと取り消し
+  rate: function (v) { if (ui.sel[v] == null) return false; rate(v, ui.sel[v]); },
+  // タグ・絞り込み
+  atag: function (v) { ui.addTag = toggle(ui.addTag, v); },
+  etag: function (v) { ui.editTag = toggle(ui.editTag, v); },
+  mktag: function () {
+    var nm = makeTag($('nt').value);
+    if (!nm) return false;
+    if (ui.tab === 'add' && ui.addTag.indexOf(nm) < 0) ui.addTag = ui.addTag.concat([nm]);
+    else if (ui.tab === 'list' && ui.editTag.indexOf(nm) < 0) ui.editTag = ui.editTag.concat([nm]);
+  },
+  deltag: function (v) { ui.delTag = v; },
+  tagno: function () { ui.delTag = null; },
+  tagyes: function () { removeTag(); },
+  fopen: function () { ui.fopen = !ui.fopen; },
+  ftag: function (v) { var f = fcur(); f.tags = toggle(f.tags, v); if (ui.tab === 'today') buildQueue(); },
+  fmode: function (v) { fcur().mode = v; if (ui.tab === 'today') buildQueue(); },
+  fclear: function () { var f = fcur(); f.tags = []; f.kind = 'all'; if (ui.tab === 'today') buildQueue(); },   // 全て表示（ゆる枠も含める）
+  freset: function () {   // クリア: タグを外して、種類もそのタブの初期値に戻す（ゆる枠は出さない）
+    var k = { today: 'r', list: 'l', sched: 's' }[ui.tab] || 'l', f = F[k];
+    f.tags = []; f.kind = KDEF[k];
+    if (ui.tab === 'today') buildQueue();
+  },
+  fkind: function (v) { fcur().kind = v; if (ui.tab === 'today') buildQueue(); },
+  yuruon: function () {   // 通常が終わったあと、ゆる枠を（1日の上限まで）復習に足す
+    var rem = yuruRemain(), pool = yuruPool();
+    var oldP = pool.filter(yuruOld).sort(byDue);   // 期限切れが長いものを先に
+    ui.yuruIds = oldP.concat(pool.filter(function (i) { return !yuruOld(i); }).sort(reviewCmp)).slice(0, rem).map(function (i) { return i.id; });
+    buildQueue();
+  },
+  ayuru: function (v) { ui.addYuru = v === '1'; },
+  eyuru: function (v) { ui.editYuru = v === '1'; },
+  // カードの追加・編集・削除
+  add: function () { return addCard() === true; },   // 画像を保存する間('wait')は、終わってから描き直す
+  edit: function (v) { openEdit(v, ''); },
+  editr: function (v) { openEdit(v, 'today'); },   // 復習タブから開く
+  edits: function (v) { openEdit(v, 'sched'); },   // 予定タブから開く
+  back: function () { if (askDiscard({ a: 'back' })) return; ui.openId = null; ui.delHist = null; resetPimg('edit'); if (ui.from) { ui.tab = ui.from; ui.from = ''; } },
+  save: function () { return saveEdit() === true; },
+  del: function (v) { ui.delId = v; },
+  delno: function () { ui.delId = null; },
+  delyes: function () { deleteCard(); },
+  addhist: function () {   // 復習の記録を1件足す（復習回数も+1）
+    var it = byId(ui.openId), d = $('hd').value;
+    if (!it || !/^\d{4}-\d{2}-\d{2}$/.test(d)) return false;
+    ui.hdate = d; ui.hsym = +$('hr').value;
+    it.hist.push({ d: d, r: ui.hsym, iv: it.iv }); it.n++;
+    sortHist(it); ui.hadd = false; ui.hopen = null; save();
+  },
+  haddopen: function () { ui.hadd = true; },
+  haddno: function () { ui.hadd = false; },
+  hopen: function (v) { ui.hopen = ui.hopen === +v ? null : +v; ui.delHist = null; },   // 記録を開いて直す（1件だけ）
+  sethr: function (v, el) { var it = byId(ui.openId); if (it && it.hist[+v]) { it.hist[+v].r = +el.dataset.r; save(); } },
+  delhist: function (v) { ui.delHist = { id: ui.openId, k: +v }; },   // 記録を消す前の確認
+  delhistno: function () { ui.delHist = null; },
+  discardyes: function () {   // 保存しないで編集を捨てて、やろうとした移動をする
+    var p = ui.discard, it = byId(ui.openId);
+    ui.discard = null; ui.def = null; resetPimg('edit');
+    if (it) { ui.editTag = it.tags.slice(); ui.editYuru = !!it.yuru; }
+    if (p && ACTIONS[p.a]) ACTIONS[p.a](p.v);
+  },
+  discardno: function () { ui.discard = null; },
+  delhistyes: function () {   // 記録を1件消す（復習回数も-1）
+    var it = byId(ui.openId), dh = ui.delHist;
+    ui.delHist = null;
+    if (it && dh && dh.id === it.id && it.hist[dh.k]) { it.hist.splice(dh.k, 1); it.n = Math.max(0, it.n - 1); ui.hopen = null; save(); }
+  },
+  // ガチャ・設定
+  draw: function () { if (drawGacha()) { ui.anim = true; setTimeout(function () { ui.anim = false; render(); }, 1300); } },
+  prize: function (v) { pickPrize(+v); },
+  sdir: function () { S.sortDir = S.sortDir === 1 ? 0 : 1; save(); },   // 学習中の並びの向きを逆にする
+  ssdir: function () { S.ssortDir = S.ssortDir === 1 ? 0 : 1; save(); },   // 予定の並びの向きを逆にする
+  bulk: function () { ui.bulk = true; ui.bsel = {}; ui.bpanel = ''; ui.bmsg = ''; ui.bconf = null; },
+  bulkoff: function () { ui.bulk = false; ui.bsel = {}; ui.bpanel = ''; ui.bmsg = ''; ui.bconf = null; },
+  bpick: function (v) { ui.bsel[v] = !ui.bsel[v]; ui.bmsg = ''; },
+  ball: function () { listRows().forEach(function (i) { ui.bsel[i.id] = true; }); ui.bmsg = ''; },
+  bnone: function () { ui.bsel = {}; ui.bmsg = ''; },
+  byuru: function () { ui.bconf = { k: 'yuru' }; },   // すぐには変えず、確認を出す
+  bnormal: function () { ui.bconf = { k: 'normal' }; },
+  btagp: function () { ui.bpanel = ui.bpanel === 'tag' ? '' : 'tag'; ui.bmsg = ''; },
+  btmode: function (v) { ui.btmode = v === 'rm' ? 'rm' : 'add'; ui.bmsg = ''; },
+  btag: function (v) { ui.bconf = { k: 'tag', t: v, rm: ui.btmode === 'rm' }; },
+  bconfyes: function () {   // 確認で「する」を押したとき、選んだカードに反映する
+    var c = ui.bconf; ui.bconf = null;
+    if (!c) return;
+    if (c.k === 'yuru') bulkSet(true); else if (c.k === 'normal') bulkSet(false); else if (c.k === 'tag') bulkTag(c.t, c.rm);
+  },
+  bconfno: function () { ui.bconf = null; },
+  bdel: function () { if (selIds().length) ui.delBulk = true; },
+  bdelno: function () { ui.delBulk = false; },
+  bdelyes: function () { deleteMany(selIds()); ui.delBulk = false; },
+  reshuffle: function () { buildQueue(); },   // ランダム順: 残りのカードを並べ直す（答えを見ていた状態も、もとに戻る）
+  ydaily: function (v) { S.yuruDaily = +v; ui.yerr = ''; save(); },
+  ydset: function () {
+    var n = parseInt($('yn').value, 10);
+    if (!(n >= 1 && n <= 99)) { ui.yerr = '1〜99の数字で入力してください'; return; }
+    ui.yerr = ''; S.yuruDaily = n; save();
+  },
+  recset: function () {
+    var f = ['rf1', 'rf2', 'rf3'].map(function (k) { return parseFloat($(k).value); }), m = ['rm1', 'rm2', 'rm3'].map(function (k) { return parseFloat($(k).value); });
+    if (!f.every(function (x) { return x >= 1 && x <= 21 && x === Math.round(x); })) { ui.rerr = '日数は、1〜21の整数で入力してください'; return; }
+    if (!m.every(function (x) { return x >= 0.1 && x <= 10; })) { ui.rerr = '倍率は、0.1〜10で入力してください'; return; }
+    ui.rerr = ''; S.rec = recFix({ first: f, mul: m }); save();
+  },
+  recshow: function (v) { S.recShow = v === '1'; save(); },
+  recreset: function () { ui.recAsk = true; },   // すぐには戻さず、確認を出す
+  recresetno: function () { ui.recAsk = false; },
+  recresetyes: function () { ui.recAsk = false; ui.rerr = ''; S.rec = recFix(null); save(); },
+  pmode: function (v) { S.prizeRandom = v === 'rand'; save(); },
+  addprize: function () { return addPrize(); },
+  delprize: function (v) { ui.delPrize = S.prizes[+v] || null; },   // すぐには消さず、確認を出す
+  prizeno: function () { ui.delPrize = null; },
+  prizeyes: function () { S.prizes = S.prizes.filter(function (x) { return x !== ui.delPrize; }); delete S.pweights[ui.delPrize]; ui.delPrize = null; save(); },
+  editprize: function (v) { ui.editPrize = S.prizes[+v] || null; ui.perr = ''; },
+  peno: function () { ui.editPrize = null; ui.perr = ''; },
+  pesave: function () {   // あたり内容の名前を直す（重みも引き継ぐ）
+    var n = $('pe').value.trim(), old = ui.editPrize, i = S.prizes.indexOf(old);
+    if (i < 0) { ui.editPrize = null; return; }
+    if (!n || (n !== old && S.prizes.indexOf(n) >= 0)) { ui.perr = n ? '同じ名前がすでにあります' : '名前を入れてください'; return; }
+    S.prizes[i] = n;
+    if (S.pweights[old] != null) { S.pweights[n] = S.pweights[old]; delete S.pweights[old]; }
+    ui.editPrize = null; ui.perr = ''; save();
+  },
+  theme: function (v) { S.theme = v; save(); },
+  // スケジュール
+  swk: function (v) { ui.sw = v === '0' ? 0 : Math.max(0, ui.sw + +v); ui.sday = null; },
+  sday: function (v) { ui.sday = v; },
+  shift: function (v, el) { var it = byId(v); if (it) { shiftDue(it, +el.dataset.n); save(); } },
+  // バックアップ
+  export: function () { $('bk').value = backupJson(); $('bk').select(); markBackup(); return false; },
+  exportfile: function () { exportFile(); return false; },
+  bkshare: function () { var r = ui.bkReady; if (r) shareBackup(r, true); return false; },   // 準備できたファイルを、共有メニューへ渡す
+  persistretry: function () { persistStorage().then(render); return false; },
+  bkgo: function () { ACTIONS.tab('set'); },
+  bklater: function () { ui.bkLater = true; },
+  importfile: function () { $('bkfile').click(); return false; },
+  import: function () { checkImport(); },
+  brokenShow: function () { ui.brokenShow = !ui.brokenShow; ui.brokenAsk = false; },
+  brokenAsk: function () { ui.brokenAsk = true; },
+  brokenAskNo: function () { ui.brokenAsk = false; },
+  brokenDel: function () { try { localStorage.removeItem(BROKEN); } catch (e) {} NOSAVE = false; ui.broken = false; ui.brokenRaw = null; ui.brokenShow = false; ui.brokenAsk = false; save(); },
+  undo: function () { askUndo(); },
+  impyes: function () { applyPending(); },
+  impno: function () { ui.pending = null; },
+  // 画像
+  zoom: function (v, el) { ui.zoom = { k: el.dataset.k || '', u: el.dataset.u || '' }; },
+  zoomx: function () { ui.zoom = null; },
+  sovx: function () { endStreakAnim(); },   // 連続日数の大きな表示は、タップですぐ閉じられる
+  rmimg: function (v) { var sp = v.split(':'), cur = ui.pimg[sp[0]][sp[1]]; if (cur && cur.url) URL.revokeObjectURL(cur.url); ui.pimg[sp[0]][sp[1]] = null; },
+  imgclean: function () { ui.delImg = true; },   // すぐには消さず、確認を出す
+  imgcleanyes: function () { ui.delImg = false; imgClean(); },
+  imgcleanno: function () { ui.delImg = false; }
+};
+function openEdit(id, from) {   // from: 保存・戻るで帰るタブ（'today' 復習 / 'sched' 予定 / '' 一覧）
+  var it = byId(id);
+  resetPimg('edit');
+  ui.tab = 'list'; ui.openId = id; ui.def = null; ui.editTag = it.tags.slice(); ui.editYuru = !!it.yuru; ui.from = from || '';
+  window.scrollTo(0, 0);
+}
+document.addEventListener('click', function (e) {
+  var el = e.target.closest('[data-act]');
+  if (!el) return;
+  ui.err = ''; captureDrafts();
+  var fn = ACTIONS[el.dataset.act];
+  if (fn && fn(el.dataset.v, el) === false) return;
+  render();
+});
+$('app').addEventListener('change', function (e) {
+  if (e.target.id === 'bkfile') { importFile(e.target); return; }   // バックアップファイルを選んだとき
+  if (e.target.dataset.pimg) {   // 画像を選んだとき
+    var sp = e.target.dataset.pimg.split(':'), file = e.target.files && e.target.files[0];
+    captureDrafts();
+    if (!file) return;
+    compressImage(file).then(function (blob) {
+      var cur = ui.pimg[sp[0]][sp[1]];
+      if (cur && cur.url) URL.revokeObjectURL(cur.url);
+      ui.pimg[sp[0]][sp[1]] = { blob: blob, url: URL.createObjectURL(blob) };
+      render();
+    }).catch(function (err) { ui.err = err && err.message === 'big' ? '画像が大きすぎます（20MBまで）。' : '画像を読み込めませんでした。'; render(); });
+    return;
+  }
+  if (e.target.dataset.hd != null || e.target.dataset.hr != null || e.target.dataset.hm != null) {   // 復習の記録の直接編集（日付・手応え・メモ）
+    ui.delHist = null;
+    var hi = byId(ui.openId), isDate = e.target.dataset.hd != null, isMemo = e.target.dataset.hm != null, idx = +(isDate ? e.target.dataset.hd : isMemo ? e.target.dataset.hm : e.target.dataset.hr);
+    if (hi && hi.hist[idx]) {
+      if (isDate) { if (/^\d{4}-\d{2}-\d{2}$/.test(e.target.value)) { var hrec = hi.hist[idx]; hrec.d = e.target.value; sortHist(hi); ui.hopen = hi.hist.indexOf(hrec); captureDrafts(); save(); render(); } }
+      else if (isMemo) { var mv = String(e.target.value).slice(0, 200); if (mv) hi.hist[idx].m = mv; else delete hi.hist[idx].m; save(); }
+      else { hi.hist[idx].r = e.target.value === '' ? null : +e.target.value; save(); }
+    }
+    return;
+  }
+  if (e.target.dataset.due) {   // スケジュール: 次回の日時を直接指定
+    var di = byId(e.target.dataset.due), dv = e.target.value;
+    if (di && /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(dv)) { di.due = dv.slice(11) === '00:00' ? dv.slice(0, 10) : dv; save(); render(); }
+    return;
+  }
+  if (e.target.id === 'so') { S.sort = e.target.value; S.sortDir = 0; save(); render(); }
+  if (e.target.id === 'ss') { S.ssort = e.target.value; S.ssortDir = 0; save(); render(); }
+  if (/^pw\d+$/.test(e.target.id)) { setPrizeWeight(+e.target.id.slice(2), +e.target.value); render(); }
+  if (e.target.id === 'rs') { S.rsort = e.target.value; save(); buildQueue(); render(); }
+});
+$('app').addEventListener('input', function (e) {
+  if (e.target.dataset.hm != null) { fitTa(e.target); return; }   // 記録のメモ（長くなったら、2行目へ）
+  if (e.target.dataset.rmemo != null) { ui.rmemo = ui.rmemo || {}; ui.rmemo[e.target.dataset.rmemo] = e.target.value; return; }   // 今回のメモ
+  if (e.target.dataset.slide) {   // スライダー: 描き直さず、表示だけ更新（操作が途切れないように）
+    var sid = e.target.dataset.slide, raw = +e.target.value, box = e.target.closest('.iv');
+    var val = e.target.dataset.u === 'h' ? raw / 24 : raw;
+    ui.pick[sid] = val;
+    box.querySelector('.ivt').innerHTML = pickHead(val);
+    box.querySelectorAll('.tk').forEach(function (k) { k.classList.toggle('on', Math.abs(+k.dataset.d - val) < 1e-9); });
+    var rb = document.querySelector('[data-act="rate"][data-v="' + sid + '"]');
+    if (rb && ui.sel[sid] != null) rb.textContent = rateLabel(sid);
+    return;
+  }
+  if (e.target.id !== 's') return;
+  var p = e.target.selectionStart;
+  ui.filter = e.target.value; render();
+  var s = $('s'); s.focus(); s.setSelectionRange(p, p);
+});
+
+/* ===== 起動 ===== */
+document.addEventListener('visibilitychange', function () { if (!document.hidden && ui.tab === 'today' && refreshQueue()) render(); });
+setInterval(function () { if (ui.tab === 'today' && refreshQueue()) render(); }, 60000);
+load(); buildQueue(); render();
+/* ===== 文字入力: 確定（Enter）したら、入力を終える ===== */
+(function () {
+  var pend = null, lastEnd = 0;
+  function oneLine(el) {   // 1行の入力欄と、メモ欄。問題・答えなどの大きい欄は、改行したいので対象外
+    if (!el || !el.tagName) return false;
+    if (el.tagName === 'TEXTAREA') return el.dataset.hm != null;
+    return el.tagName === 'INPUT' && /^(text|search|number|tel|url|email)$/.test(el.type || 'text');
+  }
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Enter' || !oneLine(e.target)) return;
+    var el = e.target;
+    if (e.isComposing || e.keyCode === 229) {   // 変換中の「確定」
+      if (Date.now() - lastEnd < 100) setTimeout(function () { el.blur(); }, 0);   // 確定のあとにキーが来る端末
+      else { pend = el; setTimeout(function () { if (pend === el) pend = null; }, 300); }   // 確定が終わってから閉じる
+      return;
+    }
+    e.preventDefault(); el.blur();
+  });
+  document.addEventListener('compositionend', function (e) {
+    lastEnd = Date.now();
+    if (pend && pend === e.target) { var el = pend; pend = null; setTimeout(function () { el.blur(); }, 0); }
+  });
+})();
+persistStorage();
+imgInit();
+/* ===== オフライン対応（service worker） ===== */
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+  window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () {}); });
+}
+
+</script>
+</body>
+</html>
